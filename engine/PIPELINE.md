@@ -50,3 +50,10 @@ QA gate: 1080x1920, 30 fps, yuv420p, audio present, loudness about -14 LUFS, a 2
 2. Instagram, account `instagram_croon-dasi`: `INSTAGRAM_POST_IG_USER_MEDIA` (media_type REELS, video_url, cover_url, caption), then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with max_wait_seconds 180. Read the post back.
 3. YouTube, account `youtube_sigma-zany`: in the workbench download the raw MP4, `upload_local_file` it to get an `s3key`, then `YOUTUBE_UPLOAD_VIDEO` (categoryId 23, privacyStatus public, title ending `#shorts`). Read it back.
 4. Update the ledger and the learnings doc.
+
+## Learnings
+- 8 Dec 2026: concurrency 2 corrupted ~12% of frames (tiled title cards, no 3D). Concurrency 1 is clean; always run `tools/find_broken.py`.
+- 8 Dec 2026: Remotion's raw output is yuvj420p; the final ffmpeg step converts to standard yuv420p bt709.
+- 8 Dec 2026: `YOUTUBE_LIST_CHANNELS` can fail with quotaExceeded while `YOUTUBE_UPLOAD_VIDEO` still works. Use the connection list's user_info as the identity check and confirm `channelId` in the upload response.
+- 8 Dec 2026: raw.githubusercontent.com serves the MP4 as application/octet-stream; Instagram accepted it fine (container FINISHED in ~50 s).
+- Instagram allows at most 5 hashtags per post.
