@@ -1,0 +1,25 @@
+import { Composition, Still } from "remotion";
+import { CharTest } from "./dev/CharTest";
+import { LookSetup } from "./dev/LookSetup";
+import { CastSheet } from "./dev/CastSheet";
+import { LeoPortrait } from "./dev/LeoPortrait";
+import { ProfilePic, YTBanner } from "./dev/ChannelArt";
+import { Episode01 } from "./episodes/Ep01_SheSaidOk/Episode01";
+import { Cover01 } from "./episodes/Ep01_SheSaidOk/Cover01";
+import { DURATION, FPS } from "./episodes/Ep01_SheSaidOk/script";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition id="Ep01" component={Episode01} durationInFrames={Math.round(DURATION * FPS)} fps={FPS} width={1080} height={1920} />
+      <Still id="Cover01" component={Cover01} width={1080} height={1920} />
+      <Composition id="CharTest" component={CharTest} durationInFrames={30} fps={30} width={1080} height={1920} />
+      <Still id="LookSetup" component={LookSetup} width={1080} height={1920} />
+      <Still id="CastSheet" component={CastSheet} width={1080} height={1920} />
+      <Still id="LeoClose" component={LeoPortrait} width={1080} height={1920} defaultProps={{ shot: "close" as const }} />
+      <Still id="ProfilePic" component={ProfilePic} width={1080} height={1080} />
+      <Still id="YTBanner" component={YTBanner} width={2560} height={1440} />
+      <Still id="LeoFull" component={LeoPortrait} width={1080} height={1920} defaultProps={{ shot: "full" as const }} />
+    </>
+  );
+};

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "l01_brain",
+  "start": 0.15,
+  "dur": 1.78
+ },
+ {
+  "id": "l02_narr",
+  "start": 2.45,
+  "dur": 3.85
+ },
+ {
+  "id": "l03_narr",
+  "start": 6.45,
+  "dur": 3.24
+ },
+ {
+  "id": "l04_brain",
+  "start": 10,
+  "dur": 4.76
+ },
+ {
+  "id": "l05_narr",
+  "start": 15.2,
+  "dur": 2.02
+ },
+ {
+  "id": "l06_brain",
+  "start": 17.4,
+  "dur": 5.52
+ },
+ {
+  "id": "l07_narr",
+  "start": 23.25,
+  "dur": 0.49
+ },
+ {
+  "id": "l08_narr",
+  "start": 24.45,
+  "dur": 0.79
+ },
+ {
+  "id": "l09_brain",
+  "start": 26.35,
+  "dur": 1.3
+ },
+ {
+  "id": "l10_narr",
+  "start": 28,
+  "dur": 0.88
+ },
+ {
+  "id": "l11_leo",
+  "start": 29.02,
+  "dur": 0.46
+ },
+ {
+  "id": "l12_her",
+  "start": 29.85,
+  "dur": 0.88
+ }
+]
