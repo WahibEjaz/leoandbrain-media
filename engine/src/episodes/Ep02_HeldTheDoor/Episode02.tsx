@@ -559,7 +559,7 @@ export const Episode02: React.FC = () => {
           expr: "smug",
           look: [0.6, -0.4, 0],
           snow: 0.3,
-          arms: { left: [-0.72, -0.36, 0.2], right: lerp3([0.72, -0.36, 0.2], [0.3, 0.44, 0.42], sal) },
+          arms: { left: lerp3([-0.72, -0.36, 0.2], [-0.36, 0.46, 0.46], sal), right: [0.72, -0.36, 0.2] },
         }}
         pigeon={1}
       />
