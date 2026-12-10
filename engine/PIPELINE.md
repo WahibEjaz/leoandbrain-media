@@ -48,11 +48,14 @@ QA gate: 1080x1920, 30 fps, yuv420p, audio present, loudness about -14 LUFS, a 2
 ## 6. Publish (pinned accounts only, see `claude/account-guard.md`)
 1. Copy `epNN_final.mp4` and `coverNN.jpg` to `episodes/epNN/` with unique file names, commit and push. Raw URL: `https://raw.githubusercontent.com/WahibEjaz/leoandbrain-media/main/episodes/epNN/<file>`.
 2. Instagram, account `instagram_croon-dasi`: `INSTAGRAM_POST_IG_USER_MEDIA` (media_type REELS, video_url, cover_url, caption), then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` with max_wait_seconds 180. Read the post back.
-3. YouTube, account `youtube_sigma-zany`: in the workbench download the raw MP4, `upload_local_file` it to get an `s3key`, then `YOUTUBE_UPLOAD_VIDEO` (categoryId 23, privacyStatus public, title ending `#shorts`). Read it back.
+3. YouTube: ONLY through `tools/yt_upload.py` (owner's own Google Cloud app, connection `ca_TcLulyH2CfPE`, see "YouTube upload status"). Write meta.json (title ending `#shorts`, description, tags), run `python3 tools/yt_upload.py --check`, then `python3 tools/yt_upload.py <mp4> meta.json`, wait 5 minutes and run `--verify <id>`. Never use `YOUTUBE_UPLOAD_VIDEO` through the Composio MCP.
 4. Update the ledger and the learnings doc.
 
 ## YouTube upload status
-BROKEN for Composio (updated 10 Dec 2026). The owner uploaded Ep01 by hand in YouTube Studio on 9 Dec (X767YWdHVeM, public, processed), and that works. A fresh Composio upload of a new video (Ep02, 7fSne7Z0Vac, 10 Dec) was still deleted within 4 minutes, so the manual upload did not fix the API route. Five Composio uploads have now been deleted. Until the owner confirms a working API route (for example the channel connected through his own Google Cloud app), runs post to Instagram only, mark the episode YOUTUBE PENDING, write the ready-to-paste YouTube title, description and tags into the ledger entry, and do not upload through Composio.
+WORKING (10 Dec 2026) through the owner's own Google Cloud app. The owner connected @leoandbrain to his custom Composio auth config `youtube-ukvfsf` (ac_UfF40RWbV3Dk); the Leo connection is `ca_TcLulyH2CfPE`. Uploads go through the Composio proxy with the owner's Composio API key, using `engine/tools/yt_upload.py` (env COMPOSIO_KEY and YT_CONNECTION). The key lives only in the scheduled task prompt, never in this repo. First upload this way: Ep02 ShOdUJ9YHtY, processed and still public after 6 minutes.
+- Always run `--check` first: it must print channel UCOwSzv2D5yWG_q3EEEvpWww (@leoandbrain), otherwise upload nothing.
+- The same auth config also holds The Thinking Box's connections (`ca_l_csuHA76sZQ`, user thinkingbox-owner). Never use them, never change or delete them, never change the auth config or the Google Cloud app.
+- Composio's shared YouTube app (MCP account `youtube_sigma-zany`, tool YOUTUBE_UPLOAD_VIDEO) is BROKEN for uploads: 5 uploads were deleted by YouTube within minutes. It may still be used to list videos.
 
 ## Learnings
 - 8 Dec 2026: concurrency 2 corrupted ~12% of frames (tiled title cards, no 3D). Concurrency 1 is clean; always run `tools/find_broken.py`.
