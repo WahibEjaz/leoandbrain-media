@@ -15,3 +15,10 @@ Status values: IN PROGRESS (a run started it; the next run continues it), YOUTUB
 - Twist/button: Brain sips tea, "Never doubted her for a second." Leo replies "ok." and her brain (lavender, with a bow) says "Pack everything." Loop back to the opening.
 - Props/places introduced: couch room, suitcase, corkboard, mug, her pink room.
 - Retired for future episodes: full-stop panic, typing-dots relief, corkboard investigation, suitcase "leaving the country" opener, "simulations" line, her-brain mirror ending.
+
+## Ep02 "He held the door."
+- Status: IN PROGRESS (run of 10 Dec 2026, 16:53 PKT)
+- Premise: Leo holds a cafe door open for a stranger who is still 47 metres away, and now he can never let go.
+- Planned hook (cold open): snowy night, Leo frozen solid holding the door, the Brain shivering: "We can never let go of this door."
+- Planned escalation: distance tag reveal (47 m) and eye contact ("she saw us"); she does the polite little jog; Leo's "no rush" hand backfires (she stops to tie her shoe); time-lapse from day to snowy night with a pigeon landing on Leo, Brain's commander speech.
+- Planned twist/button: she finally arrives and holds the door for HIM ("No, after YOU!"), an "after you" standoff, snow piles up, loop back to the opening line.
