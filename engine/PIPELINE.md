@@ -52,7 +52,7 @@ QA gate: 1080x1920, 30 fps, yuv420p, audio present, loudness about -14 LUFS, a 2
 4. Update the ledger and the learnings doc.
 
 ## YouTube upload status
-10 Dec 2026: the owner uploaded Ep01 by hand in YouTube Studio on 9 Dec (X767YWdHVeM, public, processed), which was the step suggested on 9 Dec after the Composio uploads were deleted. From Ep02 on, runs try the Composio upload once per new episode, then check it a few minutes later with YOUTUBE_GET_VIDEO_DETAILS_BATCH (status, uploadStatus) and YOUTUBE_LIST_CHANNEL_VIDEOS. If it disappears again, mark the episode YOUTUBE PENDING and do not retry until the owner confirms a route.
+BROKEN for Composio (updated 10 Dec 2026). The owner uploaded Ep01 by hand in YouTube Studio on 9 Dec (X767YWdHVeM, public, processed), and that works. A fresh Composio upload of a new video (Ep02, 7fSne7Z0Vac, 10 Dec) was still deleted within 4 minutes, so the manual upload did not fix the API route. Five Composio uploads have now been deleted. Until the owner confirms a working API route (for example the channel connected through his own Google Cloud app), runs post to Instagram only, mark the episode YOUTUBE PENDING, write the ready-to-paste YouTube title, description and tags into the ledger entry, and do not upload through Composio.
 
 ## Learnings
 - 8 Dec 2026: concurrency 2 corrupted ~12% of frames (tiled title cards, no 3D). Concurrency 1 is clean; always run `tools/find_broken.py`.
@@ -67,3 +67,4 @@ QA gate: 1080x1920, 30 fps, yuv420p, audio present, loudness about -14 LUFS, a 2
 - 10 Dec 2026: put `<fog>` far enough out (about 95 to 340) or a figure 110 units away disappears. Use `farSide` or keep cameras out of the far-side buildings.
 - 10 Dec 2026: 3D props on the far side of a character from the camera hide gestures (the Brain's salute only read once it used its camera-side arm). Check gestures in a still.
 - 10 Dec 2026: loudnorm at TP -1.5 measured -1.3 dBTP after AAC. Normalise the WAV to TP -2.2 to land near -1.8 dBTP in the final MP4.
+- 10 Dec 2026: Composio YouTube uploads are deleted within minutes even after the owner's first manual upload in Studio (Ep02 7fSne7Z0Vac). Check with YOUTUBE_GET_VIDEO_DETAILS_BATCH about 4 minutes after uploading: a deleted upload returns no items, and the uploads playlist shows "Deleted video".
