@@ -18,8 +18,13 @@ Status values: IN PROGRESS (a run started it; the next run continues it), YOUTUB
 - Retired for future episodes: full-stop panic, typing-dots relief, corkboard investigation, suitcase "leaving the country" opener, "simulations" line, her-brain mirror ending.
 
 ## Ep02 "He held the door."
-- Status: IN PROGRESS (run of 10 Dec 2026, 16:53 PKT)
+- Status: IN PROGRESS (built and QA'd 10 Dec 2026; publishing around 8 PM PKT)
+- Files: episodes/ep02/leo_ep02_he_held_the_door_v2.mp4, leo_ep02_cover_v1.jpg, voice/ (14 ElevenLabs clips, 421 characters); source engine/src/episodes/Ep02_HeldTheDoor, sound engine/audio/mix_ep02.py
 - Premise: Leo holds a cafe door open for a stranger who is still 47 metres away, and now he can never let go.
-- Planned hook (cold open): snowy night, Leo frozen solid holding the door, the Brain shivering: "We can never let go of this door."
-- Planned escalation: distance tag reveal (47 m) and eye contact ("she saw us"); she does the polite little jog; Leo's "no rush" hand backfires (she stops to tie her shoe); time-lapse from day to snowy night with a pigeon landing on Leo, Brain's commander speech.
-- Planned twist/button: she finally arrives and holds the door for HIM ("No, after YOU!"), an "after you" standoff, snow piles up, loop back to the opening line.
+- Hook (cold open): snowy night, Leo frozen at the door with snow and a pigeon on his head, the Brain shivering: "We can never let go of this door!"
+- Escalation devices used: "47 m" distance tag over a tiny far-away figure; eye contact ("She saw us! If we let go now, we're the guy who let go!"); the polite little jog ("Now we're both suffering!"); Leo's "no rush" hand backfires (she sits on a bench scrolling her phone, "Not THAT much no rush!"); time-lapse with a flipping day calendar MON to THU, sun and moon, an off-screen "m" countdown ("she arrives... Thursday"); a pigeon lands on Leo's head; Brain in commander mode salutes: "Hold the line, soldier! Your arm is weak, but your manners are strong!"
+- Turn/twist: she finally arrives and opens the other door for HIM ("Oh, no, after YOU!"), horror sting.
+- Button: "I insist." / "I insist!" standoff, snow piles up while the calendar keeps flipping, push-in back to the opening frame and the same line, so it loops.
+- Props/places introduced: street with a cafe (double glass doors, striped awning, CAFE sign), long sidewalk with pastel buildings, lamp posts, trees, bench, snow, pigeon, the stranger (yellow top, bun) built from Leo's rig with her own look.
+- Retired for future episodes: door-holding premise, distance tag gag, polite jog, "no rush" hand, day-calendar time-lapse, pigeon on the head, commander salute speech, "after you" standoff, snowed-in loop ending.
+- Skills used: graphify, composio-account-guard, hook-writer, storytelling-and-narrative, short-form-video-script, remotion-best-practices, humanize-writing, instagram-reels-publishing, youtube-shorts, youtube-publishing-and-metadata.
