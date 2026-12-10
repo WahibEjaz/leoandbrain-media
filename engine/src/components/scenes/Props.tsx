@@ -88,3 +88,65 @@ export const Mug: React.FC<{ position?: V3; rotation?: V3; scale?: number; steam
     </mesh>
   </group>
 );
+
+// Low-poly pigeon (faces +z). flap 0..1 opens the wings.
+export const Pigeon: React.FC<{ position?: V3; rotation?: V3; scale?: number; flap?: number; snow?: number }> = ({
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
+  scale = 1,
+  flap = 0,
+  snow = 0,
+}) => (
+  <group position={position} rotation={rotation} scale={scale}>
+    <mesh position={[0, 0.22, 0]} scale={[0.85, 0.75, 1.15]} castShadow>
+      <icosahedronGeometry args={[0.26, 1]} />
+      <M c="#8E9AAF" />
+    </mesh>
+    {/* green-purple neck sheen */}
+    <mesh position={[0, 0.4, 0.16]} scale={[0.8, 0.8, 0.8]}>
+      <icosahedronGeometry args={[0.15, 1]} />
+      <M c="#6C8F7E" />
+    </mesh>
+    <mesh position={[0, 0.55, 0.24]} castShadow>
+      <icosahedronGeometry args={[0.13, 1]} />
+      <M c="#7D879C" />
+    </mesh>
+    <mesh position={[0, 0.53, 0.39]} rotation={[Math.PI / 2, 0, 0]}>
+      <coneGeometry args={[0.035, 0.1, 5]} />
+      <M c="#F2A33A" />
+    </mesh>
+    {[-1, 1].map((s) => (
+      <mesh key={s} position={[s * 0.075, 0.58, 0.33]}>
+        <sphereGeometry args={[0.022, 8, 6]} />
+        <meshBasicMaterial color="#111111" />
+      </mesh>
+    ))}
+    {/* wings */}
+    {[-1, 1].map((s) => (
+      <group key={`w${s}`} position={[s * 0.18, 0.3, -0.02]} rotation={[0, 0, s * (0.2 + flap * 1.2)]}>
+        <mesh position={[s * 0.06, 0, -0.04]} scale={[0.35, 0.6, 1.1]}>
+          <icosahedronGeometry args={[0.24, 0]} />
+          <M c="#76829A" />
+        </mesh>
+      </group>
+    ))}
+    {/* tail */}
+    <mesh position={[0, 0.2, -0.32]} rotation={[0.5, 0, 0]} scale={[1, 0.25, 1]}>
+      <coneGeometry args={[0.12, 0.3, 4]} />
+      <M c="#5F6B80" />
+    </mesh>
+    {/* feet */}
+    {[-1, 1].map((s) => (
+      <mesh key={`f${s}`} position={[s * 0.07, 0.03, 0.05]}>
+        <boxGeometry args={[0.04, 0.06, 0.1]} />
+        <M c="#E07A5F" />
+      </mesh>
+    ))}
+    {snow > 0 ? (
+      <mesh position={[0, 0.5 + 0.18, 0.05]} scale={[0.9, 0.35 * snow + 0.1, 1.1]}>
+        <icosahedronGeometry args={[0.2, 1]} />
+        <M c="#F7FBFF" r={0.95} />
+      </mesh>
+    ) : null}
+  </group>
+);
