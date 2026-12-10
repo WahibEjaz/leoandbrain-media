@@ -1,0 +1,77 @@
+[
+ {
+  "id": "l01_brain",
+  "start": 0.12,
+  "dur": 1.37
+ },
+ {
+  "id": "l02_narr",
+  "start": 2.2,
+  "dur": 1.97
+ },
+ {
+  "id": "l03_narr",
+  "start": 4.45,
+  "dur": 1.29
+ },
+ {
+  "id": "l04_brain",
+  "start": 6.85,
+  "dur": 2.9
+ },
+ {
+  "id": "l05_narr",
+  "start": 10.1,
+  "dur": 1.19
+ },
+ {
+  "id": "l06_brain",
+  "start": 11.85,
+  "dur": 1.99
+ },
+ {
+  "id": "l07_narr",
+  "start": 14.25,
+  "dur": 1.77
+ },
+ {
+  "id": "l08_brain",
+  "start": 16.95,
+  "dur": 1.24
+ },
+ {
+  "id": "l09_brain",
+  "start": 18.5,
+  "dur": 2.21
+ },
+ {
+  "id": "l10_brain",
+  "start": 21.4,
+  "dur": 3.63
+ },
+ {
+  "id": "l11_leo",
+  "start": 25.55,
+  "dur": 0.77
+ },
+ {
+  "id": "l12_her",
+  "start": 26.6,
+  "dur": 1.44
+ },
+ {
+  "id": "l13_leo",
+  "start": 28.45,
+  "dur": 0.68
+ },
+ {
+  "id": "l14_her",
+  "start": 29.3,
+  "dur": 0.88
+ },
+ {
+  "id": "l01_brain",
+  "start": 31.45,
+  "dur": 1.37
+ }
+]

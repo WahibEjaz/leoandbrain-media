@@ -527,7 +527,7 @@ export const Episode02: React.FC = () => {
     scene = (
       <Shot
         t={t}
-        cam={CAM_LAPSE}
+        cam={{ ...CAM_LAPSE, pos: [CAM_LAPSE.pos[0], CAM_LAPSE.pos[1], lerp(30, 26.5, easeInOut(seg(t, SCENES.lapse[0], SCENES.lapse[1])))] }}
         night={night}
         dusk={dusk}
         snow={snow}
@@ -573,11 +573,19 @@ export const Episode02: React.FC = () => {
     const pant = Math.sin(t * 9) * 0.03 * (1 - seg(g, 0, 1.2));
     const leoGesture = easeOut(seg(t, 25.4, 25.7)) * (1 - easeOut(seg(t, 27.6, 27.9)));
     const herGesture = easeOut(seg(t, 26.5, 26.8));
+    // wide for the arrival, her medium shot for "after YOU", then Leo's horrified close-up on the sting
+    const herShot = t >= 26.5 && t < T.horror;
+    const zoom = easeOut(seg(t, T.horror, T.horror + 0.2));
+    const arriveCam: Cam = herShot
+      ? { pos: [2.0, 4.0, lerp(15.6, 14.8, seg(t, 26.5, T.horror))], target: [2.2, 3.45, 2.0], fov: 30 }
+      : horror
+        ? { pos: [-1.8, 4.05, lerp(15.5, 13.6, zoom)], target: [-1.55, 3.75, 2.0], fov: 30 }
+        : { pos: [0, 4.6, lerp(28.5, 27.6, easeInOut(seg(g, 0, 1.25)))], target: CAM_WIDE.target, fov: 30 };
     const herHands = open < 1 ? { left: lerp3([-0.6, -0.12, 0.08], toLocal(HER_DOOR_POS, -LEO_ROT, handleWorld(1, lerp(0, DOOR_OPEN, open))), clamp(seg(t, T.herDoor[0] - 0.25, T.herDoor[0]))), right: [0.6, -0.12, 0.08] as V3, curl: 0.5 } : herDoorHands(t, herGesture);
     scene = (
       <Shot
         t={t}
-        cam={{ pos: [0, 4.6, lerp(28.5, 26.5, easeInOut(seg(g, 0, 3)))], target: CAM_WIDE.target, fov: 30 }}
+        cam={arriveCam}
         night={0.82}
         snow={0.4}
         doorL={DOOR_OPEN}
@@ -662,5 +670,34 @@ const SunMoon: React.FC<{ u: number; active: boolean }> = ({ u, active }) => {
       <div style={{ position: "absolute", left: sunX - 65, top: sunY - 65, width: 130, height: 130, borderRadius: 65, backgroundColor: "#FFE27A", boxShadow: "0 0 60px #FFE27A" }} />
       <div style={{ position: "absolute", left: moonX - 55, top: moonY - 55, width: 110, height: 110, borderRadius: 55, backgroundColor: "#F4F1DE", boxShadow: "0 0 40px rgba(244,241,222,0.8)" }} />
     </>
+  );
+};
+
+// Reel cover: the snowed-in door hold (the cold open), title card in the 3:4 grid-safe centre.
+export const Cover02: React.FC = () => {
+  const cam: Cam = { pos: [-1.75, 3.75, 15.2], target: [-1.75, 3.3, 2.0], fov: 30 };
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      <Shot
+        t={0.5}
+        cam={cam}
+        night={0.75}
+        snow={1}
+        doorL={DOOR_OPEN}
+        doorR={DOOR_OPEN}
+        leo={{ expr: "frozen", snow: 1, headTurn: 0.55, free: [-0.62, -0.1, 0.1] }}
+        brain={{ pos: BRAIN_POS, expr: "alarm", alarm: 0.2, snow: 1, look: [-0.6, -0.4, 0], arms: { left: [-0.55, -0.2, 0.55], right: [0.55, -0.2, 0.55] } }}
+        pigeon={1}
+      />
+      <SnowOverlay t={3.3} amount={0.8} />
+      <OffscreenTag metres={47} appear={1} y={760} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1150, display: "flex", justifyContent: "center" }}>
+        <div style={{ backgroundColor: "#FFFFFF", borderRadius: 36, padding: "24px 54px 30px", fontFamily: oswald.fontFamily, fontWeight: 600, fontSize: 118, lineHeight: 1.04, color: "#111111", textAlign: "center", boxShadow: "0 14px 36px rgba(0,0,0,0.25)" }}>
+          He held
+          <br />
+          the door.
+        </div>
+      </div>
+    </AbsoluteFill>
   );
 };

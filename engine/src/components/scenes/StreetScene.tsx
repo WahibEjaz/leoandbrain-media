@@ -345,7 +345,7 @@ export const StreetScene: React.FC<StreetProps> = ({ doorL = 0, doorR = 0, night
       {[-16, 13, 35, 57, 79, 101, 137, 159, 181, 203, 225].map((x) => (
         <LampPost key={`lp${x}`} x={x} z={5.4} night={night} />
       ))}
-      {[-10, 24, 46, 68, 150, 172, 194, 216, 238].map((x, i) => (
+      {[-10, 24, 46, 68, 172, 194, 216, 238].map((x, i) => (
         <Tree key={`t${x}`} x={x} z={5.2} s={0.95 + rnd(i + 400) * 0.25} snow={snow} />
       ))}
       {children}

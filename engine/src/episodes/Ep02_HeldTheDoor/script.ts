@@ -34,8 +34,8 @@ export const SCENES = {
   bench: [16.25, 18.35],
   lapse: [18.35, 22.9],
   salute: [22.9, 25.25],
-  arrive: [25.25, 28.3],
-  standoff: [28.3, DURATION],
+  arrive: [25.25, 28.4],
+  standoff: [28.4, DURATION],
 } as const;
 
 // Key moments.

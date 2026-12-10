@@ -7,7 +7,7 @@ import { ProfilePic, YTBanner } from "./dev/ChannelArt";
 import { Episode01 } from "./episodes/Ep01_SheSaidOk/Episode01";
 import { Cover01 } from "./episodes/Ep01_SheSaidOk/Cover01";
 import { DURATION, FPS } from "./episodes/Ep01_SheSaidOk/script";
-import { Episode02 } from "./episodes/Ep02_HeldTheDoor/Episode02";
+import { Episode02, Cover02 } from "./episodes/Ep02_HeldTheDoor/Episode02";
 import { DURATION as DURATION02 } from "./episodes/Ep02_HeldTheDoor/script";
 
 export const RemotionRoot: React.FC = () => {
@@ -15,6 +15,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       <Composition id="Ep01" component={Episode01} durationInFrames={Math.round(DURATION * FPS)} fps={FPS} width={1080} height={1920} />
       <Still id="Cover01" component={Cover01} width={1080} height={1920} />
+      <Still id="Cover02" component={Cover02} width={1080} height={1920} />
       <Composition id="Ep02" component={Episode02} durationInFrames={Math.round(DURATION02 * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="CharTest" component={CharTest} durationInFrames={30} fps={30} width={1080} height={1920} />
       <Still id="LookSetup" component={LookSetup} width={1080} height={1920} />
