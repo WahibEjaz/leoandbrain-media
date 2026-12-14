@@ -14,7 +14,14 @@ export type LeoLook = {
   topShade: string;
   pants: string;
   shoe: string;
-  hairStyle: "leo" | "bun";
+  hairStyle: "leo" | "bun" | "bald" | "slick";
+  // side-character extras (all optional; Leo uses none of them)
+  outfit?: "hoodie" | "shirt"; // shirt = collar, no hood, pocket or drawstrings
+  tie?: string; // tie color (shirt outfit)
+  apron?: string; // apron color
+  glasses?: string; // frame color
+  cap?: string; // baseball cap color
+  headset?: boolean; // call-centre headset with mic
 };
 const LEO_LOOK: LeoLook = {
   skin: C.leoSkin,
@@ -50,6 +57,9 @@ export type LeoProps = {
   stride?: number; // walk/jog phase in radians (stand pose only)
   strideAmp?: number;
   snow?: number; // 0..1 snow piled on head and shoulders
+  blush?: number; // 0..1 pink cheeks
+  tears?: number; // 0..1 tear drops running down
+  headChildren?: React.ReactNode; // props attached to the head (head space)
 };
 
 // ---------- Head ----------
@@ -66,6 +76,7 @@ const FACE: Record<LeoExpression, Face> = {
   awkward_smile: { browAngle: 0.28, browY: 0.13, eyeScale: [1, 0.92], mouth: "awkward" },
   frozen: { browAngle: 0.05, browY: 0.16, eyeScale: [1.1, 1.2], mouth: "flat" },
   panic: { browAngle: 0.42, browY: 0.17, eyeScale: [1.15, 1.3], mouth: "open" },
+  sad: { browAngle: 0.5, browY: 0.15, eyeScale: [1, 0.85], mouth: "frown" },
 };
 
 const R = LEO.headRadius;
@@ -143,18 +154,99 @@ const HAIR_BUN: Array<{ p: V3; r: V3; s: V3; size: number }> = [
   { p: [0, 0.66, -0.22], r: [0.3, 0, 0], s: [1, 0.85, 1], size: 0.24 },
 ];
 
+// Slick side-parted hair (no fringe).
+const HAIR_SLICK: Array<{ p: V3; r: V3; s: V3; size: number }> = [
+  { p: [0.06, 0.5, 0.2], r: [0.35, 0, -0.12], s: [1.7, 0.42, 1.15], size: 0.27 },
+  { p: [0.0, 0.42, -0.25], r: [0.2, 0, 0], s: [1.6, 0.6, 1.1], size: 0.3 },
+];
+// Bald top with a horseshoe of hair around the sides and back.
+const HAIR_BALD: Array<{ p: V3; r: V3; s: V3; size: number }> = [
+  { p: [-0.53, 0.06, -0.1], r: [0, 0, 0.1], s: [0.42, 0.95, 1.1], size: 0.25 },
+  { p: [0.53, 0.06, -0.1], r: [0, 0, -0.1], s: [0.42, 0.95, 1.1], size: 0.25 },
+  { p: [0, 0.08, -0.5], r: [0, 0, 0], s: [1.5, 0.85, 0.5], size: 0.3 },
+];
+
 const Snow = "#F7FBFF";
 
-export const Head: React.FC<{ expression: LeoExpression; tilt: number; turn: number; y?: number; snow?: number }> = ({
-  expression,
-  tilt,
-  turn,
-  y = LEO.headY,
-  snow = 0,
-}) => {
+const Accessories: React.FC = () => {
+  const L = useLook();
+  return (
+    <>
+      {L.glasses ? (
+        <group>
+          {[-1, 1].map((sd) => (
+            <mesh key={sd} position={[sd * 0.18, -0.01, faceZ(sd * 0.18, -0.01, -0.035)]} rotation={[0, sd * 0.25, 0]}>
+              <torusGeometry args={[0.1, 0.018, 6, 16]} />
+              <meshStandardMaterial color={L.glasses} roughness={0.5} />
+            </mesh>
+          ))}
+          <mesh position={[0, 0.01, faceZ(0, 0.01, -0.05)]}>
+            <boxGeometry args={[0.1, 0.022, 0.022]} />
+            <meshStandardMaterial color={L.glasses} roughness={0.5} />
+          </mesh>
+          {[-1, 1].map((sd) => (
+            <mesh key={`arm${sd}`} position={[sd * 0.5, 0.0, 0.12]} rotation={[0, sd * 0.25, 0]}>
+              <boxGeometry args={[0.02, 0.02, 0.4]} />
+              <meshStandardMaterial color={L.glasses} roughness={0.5} />
+            </mesh>
+          ))}
+        </group>
+      ) : null}
+      {L.cap ? (
+        <group position={[0, 0.3, 0.0]} rotation={[-0.12, 0, 0]}>
+          <mesh scale={[1.08, 0.92, 1.08]} castShadow>
+            <sphereGeometry args={[R, 14, 8, 0, Math.PI * 2, 0, 1.45]} />
+            <Mat color={L.cap} />
+          </mesh>
+          <mesh position={[0, 0.02, 0.62]} rotation={[0.18, 0, 0]} scale={[1, 1, 1]}>
+            <cylinderGeometry args={[0.42, 0.42, 0.04, 14, 1, false, -Math.PI / 2, Math.PI]} />
+            <Mat color={L.cap} />
+          </mesh>
+          <mesh position={[0, R * 0.92, 0]}>
+            <icosahedronGeometry args={[0.06, 1]} />
+            <Mat color={L.cap} />
+          </mesh>
+        </group>
+      ) : null}
+      {L.headset ? (
+        <group>
+          <mesh position={[0, 0.08, 0]} rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[0.68, 0.03, 6, 24, Math.PI]} />
+            <meshStandardMaterial color="#2D3748" roughness={0.5} />
+          </mesh>
+          {[-1, 1].map((sd) => (
+            <mesh key={sd} position={[sd * 0.66, -0.03, 0]} rotation={[0, 0, Math.PI / 2]}>
+              <cylinderGeometry args={[0.15, 0.15, 0.1, 12]} />
+              <meshStandardMaterial color="#2D3748" roughness={0.5} />
+            </mesh>
+          ))}
+          <mesh position={[-0.52, -0.22, 0.3]} rotation={[0.9, 0.5, 0]}>
+            <cylinderGeometry args={[0.018, 0.018, 0.55, 6]} />
+            <meshStandardMaterial color="#2D3748" roughness={0.5} />
+          </mesh>
+          <mesh position={[-0.3, -0.36, 0.5]}>
+            <icosahedronGeometry args={[0.05, 1]} />
+            <meshStandardMaterial color="#1A202C" roughness={0.5} />
+          </mesh>
+        </group>
+      ) : null}
+    </>
+  );
+};
+
+export const Head: React.FC<{
+  expression: LeoExpression;
+  tilt: number;
+  turn: number;
+  y?: number;
+  snow?: number;
+  blush?: number;
+  tears?: number;
+  children?: React.ReactNode;
+}> = ({ expression, tilt, turn, y = LEO.headY, snow = 0, blush = 0, tears = 0, children }) => {
   const f = FACE[expression];
   const L = useLook();
-  const hair = L.hairStyle === "bun" ? HAIR_BUN : HAIR;
+  const hair = L.hairStyle === "bun" ? HAIR_BUN : L.hairStyle === "slick" ? HAIR_SLICK : L.hairStyle === "bald" ? HAIR_BALD : HAIR;
   return (
     <group position={[0, y, 0.02]} rotation={[tilt, turn, 0]}>
       <mesh scale={[1, 1.06, 0.97]} castShadow receiveShadow>
@@ -169,10 +261,12 @@ export const Head: React.FC<{ expression: LeoExpression; tilt: number; turn: num
         </mesh>
       ))}
       {/* hair */}
-      <mesh position={[0, 0.06, -0.03]} rotation={[-0.3, 0, 0]} scale={[1.04, 1.04, 1.05]} castShadow>
-        <sphereGeometry args={[R + 0.02, 14, 8, 0, Math.PI * 2, 0, 1.42]} />
-        <Mat color={L.hair} />
-      </mesh>
+      {L.hairStyle !== "bald" ? (
+        <mesh position={[0, 0.06, -0.03]} rotation={[-0.3, 0, 0]} scale={[1.04, 1.04, 1.05]} castShadow>
+          <sphereGeometry args={[R + 0.02, 14, 8, 0, Math.PI * 2, 0, 1.42]} />
+          <Mat color={L.hair} />
+        </mesh>
+      ) : null}
       {hair.map((h, i) => (
         <mesh key={i} position={h.p} rotation={h.r} scale={h.s} castShadow>
           <icosahedronGeometry args={[h.size, 1]} />
@@ -199,6 +293,29 @@ export const Head: React.FC<{ expression: LeoExpression; tilt: number; turn: num
       <Brow side={-1} f={f} />
       <Brow side={1} f={f} />
       <Mouth shape={f.mouth} />
+      {blush > 0
+        ? [-1, 1].map((sd) => (
+            <mesh key={`blush${sd}`} position={[sd * 0.3, -0.15, faceZ(sd * 0.3, -0.15, -0.004)]} rotation={[0, sd * 0.5, 0]} scale={[1, 0.6, 0.2]}>
+              <sphereGeometry args={[0.08, 12, 8]} />
+              <meshStandardMaterial color="#FF7A9A" transparent opacity={0.75 * Math.min(1, blush)} roughness={0.8} />
+            </mesh>
+          ))
+        : null}
+      {tears > 0
+        ? [-1, 1].map((sd) => {
+            const k = (tears * 1.7 + (sd > 0 ? 0.35 : 0)) % 1;
+            const ty = -0.08 - k * 0.3;
+            const tx = sd * (0.2 + k * 0.03);
+            return (
+              <mesh key={`tear${sd}`} position={[tx, ty, faceZ(tx, ty, -0.02)]} scale={[0.8, 1.2, 0.6]}>
+                <sphereGeometry args={[0.045, 10, 8]} />
+                <meshStandardMaterial color="#6EC6FF" emissive="#6EC6FF" emissiveIntensity={0.2} roughness={0.2} />
+              </mesh>
+            );
+          })
+        : null}
+      <Accessories />
+      {children}
     </group>
   );
 };
@@ -240,23 +357,55 @@ const Torso: React.FC = () => {
         <cylinderGeometry args={[0.455, 0.455, 0.09, 12]} />
         <Mat color={L.topShade} />
       </mesh>
-      {/* kangaroo pocket */}
-      <mesh position={[0, 0.27, 0.29]} rotation={[0.05, 0, 0]}>
-        <boxGeometry args={[0.5, 0.22, 0.04]} />
-        <Mat color={L.topShade} />
-      </mesh>
-      {/* hood lying behind the neck */}
-      <mesh position={[0, 1.05, -0.16]} rotation={[Math.PI / 2 - 0.55, 0, 0]} scale={[1.05, 0.9, 0.8]} castShadow>
-        <torusGeometry args={[0.25, 0.1, 6, 12]} />
-        <Mat color={L.top} />
-      </mesh>
-      {/* drawstrings */}
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 0.08, 0.95, 0.29]} rotation={[0.15, 0, 0]}>
-          <cylinderGeometry args={[0.016, 0.016, 0.22, 6]} />
-          <Mat color="#FFFFFF" />
+      {L.outfit === "shirt" ? (
+        <>
+          {/* collar points */}
+          {[-1, 1].map((sd) => (
+            <mesh key={`col${sd}`} position={[sd * 0.12, 1.02, 0.24]} rotation={[0.35, 0, sd * 0.9]}>
+              <boxGeometry args={[0.2, 0.11, 0.03]} />
+              <Mat color={L.topShade} />
+            </mesh>
+          ))}
+          {L.tie ? (
+            <group>
+              <mesh position={[0, 0.98, 0.29]} scale={[1, 0.9, 0.6]}>
+                <icosahedronGeometry args={[0.065, 0]} />
+                <Mat color={L.tie} />
+              </mesh>
+              <mesh position={[0, 0.66, 0.325]} rotation={[0.08, 0, 0]}>
+                <cylinderGeometry args={[0.09, 0.04, 0.6, 4]} />
+                <Mat color={L.tie} />
+              </mesh>
+            </group>
+          ) : null}
+        </>
+      ) : (
+        <>
+          {/* kangaroo pocket */}
+          <mesh position={[0, 0.27, 0.29]} rotation={[0.05, 0, 0]}>
+            <boxGeometry args={[0.5, 0.22, 0.04]} />
+            <Mat color={L.topShade} />
+          </mesh>
+          {/* hood lying behind the neck */}
+          <mesh position={[0, 1.05, -0.16]} rotation={[Math.PI / 2 - 0.55, 0, 0]} scale={[1.05, 0.9, 0.8]} castShadow>
+            <torusGeometry args={[0.25, 0.1, 6, 12]} />
+            <Mat color={L.top} />
+          </mesh>
+          {/* drawstrings */}
+          {[-1, 1].map((s) => (
+            <mesh key={s} position={[s * 0.08, 0.95, 0.29]} rotation={[0.15, 0, 0]}>
+              <cylinderGeometry args={[0.016, 0.016, 0.22, 6]} />
+              <Mat color="#FFFFFF" />
+            </mesh>
+          ))}
+        </>
+      )}
+      {L.apron ? (
+        <mesh position={[0, 0.42, 0.315]} rotation={[0.04, 0, 0]}>
+          <boxGeometry args={[0.62, 0.78, 0.03]} />
+          <Mat color={L.apron} />
         </mesh>
-      ))}
+      ) : null}
       {/* neck */}
       <mesh position={[0, 1.24, 0.02]} castShadow receiveShadow>
         <cylinderGeometry args={[0.2, 0.22, 0.26, 10]} />
@@ -406,6 +555,16 @@ const Phone: React.FC<{ glow: number }> = ({ glow }) => (
   </group>
 );
 
+// Where a hand ends up for a body-space target: the palm centre and the hand's orientation (fingers along -Y).
+export const handFrame = (side: -1 | 1, hand: V3): { palm: V3; quat: Quaternion } => {
+  const shoulder: V3 = [side * LEO.shoulderX, LEO.shoulderY, 0];
+  const wrist = reach(shoulder, hand, (LEO.upperArm + LEO.forearm) * 0.995);
+  const elbow = solveJoint(shoulder, wrist, LEO.upperArm, LEO.forearm, [side * 0.45, -1, -0.25]);
+  const d = new Vector3(wrist[0] - elbow[0], wrist[1] - elbow[1], wrist[2] - elbow[2]).normalize();
+  const quat = new Quaternion().setFromUnitVectors(new Vector3(0, -1, 0), d);
+  return { palm: [wrist[0] + d.x * 0.11, wrist[1] + d.y * 0.11, wrist[2] + d.z * 0.11], quat };
+};
+
 export type HandsPreset = "phone" | "rest" | "panic" | "sides";
 
 const HANDS: Record<HandsPreset, { left: V3; right: V3; curl: number; twist?: number }> = {
@@ -430,6 +589,9 @@ export const Leo: React.FC<LeoProps> = ({
   stride,
   strideAmp = 1,
   snow = 0,
+  blush = 0,
+  tears = 0,
+  headChildren,
 }) => {
   const preset: HandsPreset = hands ?? (holdingPhone ? "phone" : pose === "stand" ? "sides" : "rest");
   const h = handTargets ? { curl: 0.5, ...handTargets } : HANDS[preset];
@@ -443,7 +605,9 @@ export const Leo: React.FC<LeoProps> = ({
       <Leg side={-1} pose={pose} stride={stride} amp={strideAmp} />
       <Leg side={1} pose={pose} stride={stride} amp={strideAmp} />
       {holdingPhone ? <Phone glow={phoneGlow} /> : null}
-      <Head expression={expression} tilt={headTilt} turn={headTurn} snow={snow} />
+      <Head expression={expression} tilt={headTilt} turn={headTurn} snow={snow} blush={blush} tears={tears}>
+        {headChildren}
+      </Head>
       {snow > 0
         ? [-1, 1].map((sd) => (
             <mesh key={sd} position={[sd * 0.42, 1.2 + snow * 0.04, 0]} scale={[0.75 * snow + 0.2, 0.12 + 0.2 * snow, 0.6 * snow + 0.2]}>

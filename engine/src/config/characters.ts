@@ -18,5 +18,5 @@ export const BRAIN = {
   hoverSpeed: 0.15,
 } as const;
 
-export type LeoExpression = "calm" | "awkward_smile" | "frozen" | "panic";
+export type LeoExpression = "calm" | "awkward_smile" | "frozen" | "panic" | "sad";
 export type BrainExpression = "calm" | "alarm" | "smug";
