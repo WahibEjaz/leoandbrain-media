@@ -33,6 +33,6 @@ Status values: IN PROGRESS (a run started it; the next run continues it), YOUTUB
 - Skills used: graphify, composio-account-guard, hook-writer, storytelling-and-narrative, short-form-video-script, remotion-best-practices, humanize-writing, instagram-reels-publishing, youtube-shorts, youtube-publishing-and-metadata.
 
 ## Ep03 "He ended the call."
-- Status: IN PROGRESS (started 14 Dec 2026, 13:15 PKT)
+- Status: YOUTUBE PENDING (upload in progress). Instagram POSTED 14 Dec 2026, 13:50 PKT: https://www.instagram.com/reel/Dg7EByaCijp/
 - Premise: Leo ends a work call with his boss with an automatic "Love you, bye!" and his brain panics.
 - Plan: cold open (Brain: "We said 'love you' to the boss!"), the slip live in a split-screen call, Brain's fix is to say "love you" to EVERYONE so it becomes "just a thing we say" (pizza order, a scam caller who tears up, the delivery guy who says it back), twist: the boss calls back and says "Love you too, buddy" ("We have a dad now"), button: Mom says "love you, bye" and Leo overcorrects with "Noted. Kind regards." ("We said 'kind regards' to Mom!"), which loops to the opening.
