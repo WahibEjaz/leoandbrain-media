@@ -33,7 +33,7 @@ Status values: IN PROGRESS (a run started it; the next run continues it), YOUTUB
 - Skills used: graphify, composio-account-guard, hook-writer, storytelling-and-narrative, short-form-video-script, remotion-best-practices, humanize-writing, instagram-reels-publishing, youtube-shorts, youtube-publishing-and-metadata.
 
 ## Ep03 "He ended the call."
-- Status: POSTED. Instagram POSTED 14 Dec 2026, 13:50 PKT: https://www.instagram.com/reel/Dg7EByaCijp/ | YouTube POSTED 14 Dec 2026, 13:53 PKT through the owner's own Google Cloud app (engine/tools/yt_upload.py): https://youtube.com/shorts/_yn5Az6MQE8
+- Status: POSTED. Instagram POSTED 14 Dec 2026, 13:50 PKT: https://www.instagram.com/reel/Dg7EByaCijp/ | YouTube POSTED 14 Dec 2026, 13:51 PKT (processed and public at the 5-minute check) through the owner's own Google Cloud app (engine/tools/yt_upload.py): https://youtube.com/shorts/_yn5Az6MQE8
 - Note: this run fired on Monday 14 Dec at 13:10 PKT (not the usual 16:53 slot), so the episode went live at about 13:50 PKT instead of about 20:00.
 - YouTube metadata: title "Accidentally said love you to the boss #shorts"; category Comedy (23); public; not made for kids; tags: leo and his brain, overthinking, love you bye, said love you to my boss, awkward moments, relatable comedy, animated shorts, 3d animation; description in episodes/ep03/meta.json.
 - Instagram caption: "He said “love you, bye” to his boss. Now his brain's fix is saying it to everyone 📞🧠 / Be honest, have you done this one? What should Leo overthink next? Tell us below 👇 Send this to the friend who says “love you” to the pizza guy. / Voices: ElevenLabs / #overthinking #relatable #workhumor #animation #comedy"
