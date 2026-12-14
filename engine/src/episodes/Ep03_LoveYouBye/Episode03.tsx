@@ -692,7 +692,7 @@ export const Cover03: React.FC = () => (
         <BrainAt t={0.4} b={{ ...panicBrain(0.4), shake: 0 }} />
       </Canvas3D>
     </AbsoluteFill>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1150, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1275, display: "flex", justifyContent: "center" }}>
       <div style={{ backgroundColor: "#FFFFFF", borderRadius: 36, padding: "24px 54px 30px", fontFamily: oswald.fontFamily, fontWeight: 600, fontSize: 104, lineHeight: 1.04, color: "#111111", textAlign: "center", boxShadow: "0 14px 36px rgba(0,0,0,0.25)" }}>
         “Love you, bye!”
         <br />
