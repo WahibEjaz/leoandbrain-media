@@ -115,8 +115,8 @@ export const PizzaBox: React.FC<{ position?: V3; rotation?: V3; count?: number; 
 // Round pizza dough. droop 0 = flat disc, 1 = draped (on a head).
 export const Dough: React.FC<{ position?: V3; rotation?: V3; droop?: number; scale?: number }> = ({ position = [0, 0, 0], rotation = [0, 0, 0], droop = 0, scale = 1 }) => (
   <group position={position} rotation={rotation} scale={scale}>
-    <mesh scale={[1, 0.18 + droop * 0.5, 1]} castShadow>
-      <sphereGeometry args={[0.55, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2 + droop * 0.6]} />
+    <mesh scale={[1, 0.18 + droop * 0.62, 1]} castShadow>
+      <sphereGeometry args={[0.55, 11, 6, 0, Math.PI * 2, 0, Math.PI / 2 + droop * 0.45]} />
       <meshStandardMaterial color="#F6E3B4" flatShading roughness={0.9} side={2} />
     </mesh>
   </group>
@@ -229,7 +229,7 @@ export const DeskSet: React.FC<{ pizza?: boolean }> = ({ pizza = false }) => (
   <group>
     <Wall color={C.wall} z={-1.7} />
     <Floor color={C.floor} alt={C.floorAlt} />
-    <WindowFrame position={[1.9, 3.7, -1.64]} />
+    <WindowFrame position={[2.4, 3.9, -1.64]} />
     {/* shelf with books */}
     <RBox p={[-1.9, 4.2, -1.45]} s={[1.6, 0.08, 0.45]} color="#FFFFFF" r={0.02} />
     {["#E3262E", "#F6C343", "#38B2AC", "#2C3E66", "#FF8A65"].map((c, i) => (
@@ -317,7 +317,7 @@ export const PizzaSet: React.FC = () => (
       )),
     )}
     {/* oven mouth with glow */}
-    <group position={[1.3, 3.3, -1.6]}>
+    <group position={[1.45, 2.5, -1.6]}>
       <mesh>
         <circleGeometry args={[0.9, 20, 0, Math.PI]} />
         <meshStandardMaterial color="#8C3B2A" flatShading />
@@ -328,8 +328,8 @@ export const PizzaSet: React.FC = () => (
       </mesh>
     </group>
     {/* sign */}
-    <RBox p={[0, 5.15, -1.6]} s={[2.6, 0.8, 0.1]} color="#E3262E" r={0.08} cast={false} />
-    <TextPlane text="PIZZA PALACE" p={[0, 5.15, -1.54]} w={2.4} h={0.6} />
+    <RBox p={[0.05, 4.05, -1.6]} s={[1.9, 0.62, 0.1]} color="#E3262E" r={0.08} cast={false} />
+    <TextPlane text="PIZZA PALACE" p={[0.05, 4.05, -1.54]} w={1.75} h={0.45} />
     {/* counter */}
     <RBox p={[0, 1.55, 1.15]} s={[3.6, 0.14, 1.25]} color="#FFFFFF" r={0.04} />
     <RBox p={[0, 0.8, 1.72]} s={[3.4, 1.4, 0.08]} color="#E3262E" r={0.03} />

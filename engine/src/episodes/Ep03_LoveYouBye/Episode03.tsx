@@ -38,6 +38,15 @@ const BOSS: Partial<LeoLook> = {
   glasses: "#1A202C",
   pants: "#2D3748",
 };
+const PIZZA_DOUGH: Partial<LeoLook> = {
+  skin: "#C98B5E",
+  hair: "#1F1A17",
+  outfit: "shirt",
+  top: "#FFFFFF",
+  topShade: "#E2E8F0",
+  apron: "#E3262E",
+  pants: "#2D3748",
+};
 const PIZZA: Partial<LeoLook> = {
   skin: "#C98B5E",
   hair: "#1F1A17",
@@ -131,10 +140,8 @@ const Person: React.FC<{ s: PersonState }> = ({ s }) => {
         }
       />
       {held ? (
-        <group position={held.palm} quaternion={held.quat}>
-          <group position={[0, -0.12, 0.06]} rotation={[Math.PI / 2 - 0.3, 0, 0]}>
-            <PhoneProp glow={0.7} />
-          </group>
+        <group position={[held.palm[0], held.palm[1] + 0.1, held.palm[2] + 0.04]} rotation={[0.45, Math.PI, 0]}>
+          <PhoneProp glow={0.7} />
         </group>
       ) : null}
       {s.children}
@@ -234,56 +241,58 @@ const fmt = (s: number) => {
   return `${m}:${r < 10 ? "0" : ""}${r}`;
 };
 
+// Incoming-call banner under the title card (keeps faces clear).
 const IncomingCall: React.FC<{ t: number; t0: number; tAnswer: number; name: string; emoji: string; color: string }> = ({ t, t0, tAnswer, name, emoji, color }) => {
-  const inP = easeOut(seg(t, t0, t0 + 0.22));
-  const outP = easeInOut(seg(t, tAnswer + 0.08, tAnswer + 0.3));
+  const inP = easeOut(seg(t, t0, t0 + 0.2));
+  const outP = easeInOut(seg(t, tAnswer + 0.1, tAnswer + 0.3));
   if (inP <= 0 || outP >= 1) return null;
   const ringing = t < tAnswer;
-  const buzz = ringing ? Math.sin(t * 70) * 2.2 : 0;
-  const press = t >= tAnswer ? 1 : 0;
+  const buzz = ringing ? Math.sin(t * 70) * 1.4 : 0;
   return (
     <div
       style={{
         position: "absolute",
         left: 540,
-        top: 440,
-        translate: `-50% ${(1 - inP) * -80 + outP * -900}px`,
+        top: 395,
+        translate: `-50% ${(1 - inP) * -60 + outP * -120}px`,
         rotate: `${buzz}deg`,
-        opacity: inP,
-        width: 600,
-        borderRadius: 54,
-        backgroundColor: "rgba(20,22,30,0.93)",
-        boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
-        padding: "34px 0 40px",
+        opacity: inP * (1 - outP),
+        width: 900,
+        height: 150,
+        borderRadius: 75,
+        backgroundColor: "rgba(20,22,30,0.92)",
+        boxShadow: "0 16px 40px rgba(0,0,0,0.3)",
         display: "flex",
-        flexDirection: "column",
         alignItems: "center",
-        gap: 10,
+        padding: "0 22px",
+        gap: 22,
         color: "#FFFFFF",
         fontFamily: oswald.fontFamily,
+        boxSizing: "border-box",
       }}
     >
-      <div style={{ width: 150, height: 150, borderRadius: 75, backgroundColor: color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 84 }}>{emoji}</div>
-      <div style={{ fontWeight: 600, fontSize: 96, lineHeight: 1.05 }}>{name}</div>
-      <div style={{ fontSize: 38, opacity: 0.7, marginBottom: 18 }}>incoming call...</div>
-      <div style={{ display: "flex", gap: 150 }}>
-        <div style={{ width: 118, height: 118, borderRadius: 59, backgroundColor: "#E53E3E", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 58, rotate: "135deg" }}>📞</div>
-        <div
-          style={{
-            width: 118,
-            height: 118,
-            borderRadius: 59,
-            backgroundColor: "#38A169",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 58,
-            scale: String(ringing ? 1 + 0.08 * Math.max(0, Math.sin(t * 9)) : 1.18 - 0.1 * press * seg(t, tAnswer, tAnswer + 0.1)),
-            boxShadow: ringing ? "0 0 0 rgba(0,0,0,0)" : "0 0 0 16px rgba(56,161,105,0.35)",
-          }}
-        >
-          📞
-        </div>
+      <div style={{ width: 112, height: 112, borderRadius: 56, backgroundColor: color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, flexShrink: 0 }}>{emoji}</div>
+      <div style={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
+        <div style={{ fontWeight: 600, fontSize: 72, lineHeight: 1.0 }}>{name}</div>
+        <div style={{ fontSize: 32, opacity: 0.7 }}>incoming call...</div>
+      </div>
+      <div style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: "#E53E3E", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 50, rotate: "135deg", flexShrink: 0 }}>📞</div>
+      <div
+        style={{
+          width: 104,
+          height: 104,
+          borderRadius: 52,
+          backgroundColor: "#38A169",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: 50,
+          flexShrink: 0,
+          scale: String(ringing ? 1 + 0.1 * Math.max(0, Math.sin(t * 9)) : 1.15),
+          boxShadow: ringing ? "none" : "0 0 0 14px rgba(56,161,105,0.4)",
+        }}
+      >
+        📞
       </div>
     </div>
   );
@@ -340,18 +349,25 @@ const HeartPop: React.FC<{ t: number; t0: number; x: number; y: number }> = ({ t
   );
 };
 
+// pizza dough flopped over the head, hanging lower on one side
+const DrapedDough: React.FC = () => (
+  <group position={[0.02, 0.42, 0.0]} rotation={[0.05, 0, 0.38]}>
+    <Dough droop={0.8} scale={1.45} />
+  </group>
+);
+
 // ---------- cameras ----------
 const CAM_DESK: Cam = { pos: [0.55, 3.3, 9.5], target: [0.55, 2.6, 0], fov: 30 };
-const CAM_COLD: Cam = { pos: [0.5, 3.25, 8.4], target: [0.5, 2.7, 0], fov: 30 };
+const CAM_COLD: Cam = { pos: [0.55, 3.3, 8.6], target: [0.55, 2.75, 0], fov: 30 };
 const CAM_CLOSE: Cam = { pos: [0.6, 3.25, 7.0], target: [0.6, 2.95, 0], fov: 30 };
-const CAM_PL: Cam = { pos: [0.18, 2.9, 14], target: [0.18, 2.3, 0], fov: 30 };
-const CAM_PR: Cam = { pos: [-0.1, 2.9, 14], target: [-0.1, 2.3, 0], fov: 30 };
+const CAM_PL: Cam = { pos: [0.14, 3.0, 11.5], target: [0.14, 2.48, 0], fov: 30 };
+const CAM_PR: Cam = { pos: [-0.08, 3.0, 11.5], target: [-0.08, 2.48, 0], fov: 30 };
 const CAM_DOOR: Cam = { pos: [0.15, 3.7, 14.5], target: [0.15, 3.15, -0.3], fov: 30 };
 
 const BRAIN_DESK: V3 = [1.25, 3.6, 0.5];
-const BRAIN_PANEL: V3 = [0.62, 3.95, 0.4];
+const BRAIN_PANEL: V3 = [0.5, 3.92, 0.4];
 
-const HAND_LOOK: V3 = [-0.32, 1.42, 0.82]; // phone held in front, looking at it
+const HAND_LOOK: V3 = [-0.48, 1.32, 0.85]; // phone held in front, looking at it
 
 // ---------- composition ----------
 export const Episode03: React.FC = () => {
@@ -362,7 +378,8 @@ export const Episode03: React.FC = () => {
 };
 
 const panicBrain = (t: number): BrainState => ({
-  pos: [BRAIN_DESK[0] - 0.1, BRAIN_DESK[1] + 0.05, BRAIN_DESK[2]],
+  pos: [0.92, 3.62, 0.6],
+  scale: 1.3,
   expr: "alarm",
   alarm: 0.6,
   shake: 1,
@@ -374,7 +391,7 @@ const ColdShot: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill>
     <Canvas3D w={W} h={H} cam={CAM_COLD}>
       <DeskSet />
-      <Person s={{ expr: "frozen", phone: "hand", phoneHand: HAND_LOOK, headTilt: 0.22, headTurn: -0.12, other: DESK_HAND(1) }} />
+      <Person s={{ expr: "frozen", phone: "hand", phoneHand: HAND_LOOK, headTilt: 0.12, headTurn: -0.3, other: DESK_HAND(1) }} />
       <BrainAt t={t} b={panicBrain(t)} />
     </Canvas3D>
   </AbsoluteFill>
@@ -395,7 +412,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
         <Panel side="L" cam={CAM_PL} slide={slide}>
           <DeskSet />
           <Person s={{ expr: hung ? "frozen" : t > 4.5 ? "calm" : "calm", phone: hung ? "hand" : "ear", phoneHand: lerp3(EAR_HAND(-1), HAND_LOOK, easeOut(seg(t, T.hangUp, T.hangUp + 0.2))), headTurn: 0.05 }} />
-          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: hung ? "alarm" : "calm", alarm: hung ? 0.3 : 0, scale: 0.95, look: [-0.6, -0.4, 0], armsUp: hung }} />
+          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: hung ? "alarm" : "calm", alarm: hung ? 0.3 : 0, scale: 0.85, look: [-0.6, -0.4, 0], armsUp: hung }} />
         </Panel>
         <Panel side="R" cam={CAM_PR} slide={slide}>
           <BossSet />
@@ -408,9 +425,9 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
   } else if (inScene(t, SCENES.backpedal)) {
     const up = easeOut(seg(t, T.callBack[0], T.callBack[1]));
     const yank = easeOut(seg(t, T.yank[0], T.yank[1]));
-    const hand = lerp3(lerp3(HAND_LOOK, [-0.58, 1.72, 0.35], up), [-1.05, 1.15, 0.6], yank);
+    const hand = lerp3(lerp3(HAND_LOOK, [-0.58, 1.72, 0.35], up), [-0.88, 1.2, 0.95], yank);
     const push = easeInOut(seg(t, SCENES.backpedal[0], SCENES.backpedal[1]));
-    const cam: Cam = { pos: [0.55, 3.3, lerp(9.8, 8.6, push)], target: CAM_DESK.target, fov: 30 };
+    const cam: Cam = { pos: [0.35, 3.3, lerp(9.8, 8.8, push)], target: [0.35, 2.6, 0], fov: 30 };
     const flail = Math.sin(t * 22);
     scene = (
       <AbsoluteFill>
@@ -454,40 +471,45 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
   } else if (inScene(t, SCENES.pizza)) {
     const slide = seg(t, SCENES.pizza[0], SCENES.pizza[0] + 0.3);
     const said = t > 14.0;
-    // dough toss in the free hand, then it lands on his head
-    const ph = ((t - SCENES.pizza[0]) % 0.8) / 0.8;
-    const hgt = Math.sin(Math.PI * ph);
+    // dough spinning on his raised hand, then it flies up and lands on his head
     const fall = seg(t, T.doughFall[0], T.doughFall[1]);
-    const tossHand: V3 = [-0.55, 1.75 + (1 - hgt) * 0.08, 0.55];
-    const doughAir: V3 = [-0.55, 1.0 + 2.05 + hgt * 0.75, 0.55];
+    const spinHand: V3 = [0.62, 1.92, 0.42];
+    const doughSpin: V3 = [0.7, 1.0 + 2.2, 0.5];
     const onHead = fall >= 1;
-    const doughPos = lerp3(doughAir, [0, 1.0 + 1.93 + 0.72, 0.02], easeInOut(fall));
+    const arc = Math.sin(Math.PI * fall) * 0.7;
+    const doughPos = lerp3(doughSpin, [0.02, 1.0 + 1.93 + 0.4, 0.05], easeInOut(fall));
+    doughPos[1] += arc;
     scene = (
       <AbsoluteFill>
         <Panel side="L" cam={CAM_PL} slide={slide}>
           <DeskSet />
           <Person s={{ expr: said ? "awkward_smile" : "calm", phone: "ear", headTurn: 0.05 }} />
-          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: "smug", scale: 0.95, look: [-0.6, -0.4, 0], arms: said ? { left: [-0.4, 0.55, 0.3], right: [0.72, -0.36, 0.2] } : undefined }} />
+          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: "smug", scale: 0.85, look: [-0.6, -0.4, 0], arms: said ? { left: [-0.4, 0.55, 0.3], right: [0.72, -0.36, 0.2] } : undefined }} />
         </Panel>
         <Panel side="R" cam={CAM_PR} slide={slide}>
           <PizzaSet />
           <Person
             s={{
-              look: PIZZA,
+              look: onHead ? PIZZA_DOUGH : PIZZA,
               expr: said ? "frozen" : "calm",
               phone: "ear",
-              phoneSide: 1,
-              other: said ? lerp3(tossHand, [-0.6, 1.3, 0.6], fall) : tossHand,
-              headTurn: -0.05,
-              headChildren: onHead ? <Dough position={[0, 0.5, 0.02]} droop={1} scale={1.05} /> : null,
+              phoneSide: -1,
+              other: said ? lerp3(spinHand, [0.6, 1.1, 0.7], fall) : spinHand,
+              headTurn: 0.05,
+              headChildren: onHead ? <DrapedDough /> : null,
             }}
           />
-          {!onHead ? <Dough position={doughPos} rotation={[0.15, t * 6, 0]} droop={fall * 0.5} /> : null}
+          {!onHead ? (
+            <group position={doughPos} rotation={[lerp(0.75, 0.2, fall), 0, lerp(0, 0.3, fall)]}>
+              <group rotation={[0, t * 9, 0]}>
+                <Dough droop={fall * 0.6} scale={lerp(0.62, 1.4, fall)} />
+              </group>
+            </group>
+          ) : null}
         </Panel>
         <Divider slide={slide} />
       </AbsoluteFill>
     );
-    overlays.push(<CallPill key="pill" cx={800} y={420} label="PIZZA PALACE" appear={seg(t, SCENES.pizza[0] + 0.2, SCENES.pizza[0] + 0.45)} ended={t > 14.9} />);
   } else if (inScene(t, SCENES.scam)) {
     const slide = seg(t, SCENES.scam[0], SCENES.scam[0] + 0.3);
     const frozen = t > T.scamFreeze;
@@ -499,7 +521,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
         <Panel side="L" cam={CAM_PL} slide={slide}>
           <DeskSet />
           <Person s={{ expr: "calm", phone: hungUp ? "hand" : "ear", phoneHand: lerp3(EAR_HAND(-1), [-0.42, 0.8, 0.9], easeOut(seg(t, 18.95, 19.25))), headTurn: 0.05 }} />
-          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: "smug", scale: 0.95, look: [-0.6, -0.4, 0] }} />
+          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: "smug", scale: 0.85, look: [-0.6, -0.4, 0] }} />
         </Panel>
         <Panel side="R" cam={CAM_PR} slide={slide}>
           <CallCenterSet />
@@ -544,7 +566,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
           <Person s={{ pos: leoPos, rotY: leoRot, pose: "stand", expr: t > 22.4 ? "awkward_smile" : "calm", hands: leoHands, headTurn: 0.1 }} />
           <Person
             s={{
-              look: PIZZA,
+              look: PIZZA_DOUGH,
               pos: guyPos,
               rotY: guyRot,
               pose: "stand",
@@ -552,7 +574,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
               hands: guyHands,
               blush: t > 22.3 ? 0.9 : 0,
               headTurn: -0.1,
-              headChildren: <Dough position={[0, 0.5, 0.02]} droop={1} scale={1.05} />,
+              headChildren: <DrapedDough />,
             }}
           />
           <PizzaBox position={box} rotation={[0, give * 1.3 - 0.6, 0]} scale={0.9} />
@@ -580,7 +602,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
         <Canvas3D w={W} h={H} cam={CAM_DESK}>
           <DeskSet pizza />
           <Person s={{ expr: scared ? "frozen" : "calm", phone: "hand", phoneHand: [-0.38, 1.25 + (t < tAns ? Math.sin(t * 70) * 0.01 : 0), 0.85], headTilt: 0.2, other: DESK_HAND(1) }} />
-          <BrainAt t={t} b={scared ? { pos: BRAIN_DESK, expr: "alarm", alarm: 0.35, shake: 0.6, look: [-0.7, -0.5, 0], armsUp: true } : { pos: BRAIN_DESK, expr: "calm", look: [-0.6, -0.4, 0] }} />
+          <BrainAt t={t} b={scared ? { pos: [1.2, 3.42, 0.5], expr: "alarm", alarm: 0.35, shake: 0.6, look: [-0.7, -0.5, 0], armsUp: true } : { pos: [1.2, 3.42, 0.5], expr: "calm", look: [-0.6, -0.4, 0] }} />
         </Canvas3D>
       </AbsoluteFill>
     );
@@ -595,7 +617,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
         <Panel side="L" cam={CAM_PL} slide={slide}>
           <DeskSet pizza />
           <Person s={{ expr: love ? "frozen" : "frozen", phone: "ear", headTurn: 0.05, blush: love ? 0.6 * seg(t, 28.2, 28.6) : 0 }} />
-          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: love ? "calm" : "alarm", alarm: love ? 0 : 0.35, shake: love ? 0 : 0.7, scale: 0.95, look: [-0.6, -0.4, 0] }} />
+          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: love ? "calm" : "alarm", alarm: love ? 0 : 0.35, shake: love ? 0 : 0.7, scale: 0.85, look: [-0.6, -0.4, 0] }} />
         </Panel>
         <Panel side="R" cam={CAM_PR} slide={slide}>
           <BossSet />
@@ -612,11 +634,11 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
         <Canvas3D w={W} h={H} cam={{ pos: [CAM_CLOSE.pos[0], CAM_CLOSE.pos[1], lerp(7.4, 6.8, push)], target: CAM_CLOSE.target, fov: 30 }}>
           <DeskSet pizza />
           <Person s={{ expr: "frozen", phone: "hand", phoneHand: [-0.45, 1.2, 0.85], headTilt: 0.05, blush: 0.6, other: DESK_HAND(1) }} />
-          <BrainAt t={t} b={{ pos: [1.2, 3.55, 0.6], expr: "calm", look: [0.1, -0.1, 0], arms: { left: [-0.3, 0.05, 0.45], right: [0.3, 0.05, 0.45] } }} />
+          <BrainAt t={t} b={{ pos: [0.98, 3.62, 0.5], expr: "calm", look: [0.1, -0.1, 0], arms: { left: [-0.3, 0.05, 0.45], right: [0.3, 0.05, 0.45] } }} />
         </Canvas3D>
       </AbsoluteFill>
     );
-    overlays.push(<HeartPop key="hearts" t={t} t0={29.55} x={830} y={520} />);
+    overlays.push(<HeartPop key="hearts" t={t} t0={29.55} x={790} y={470} />);
   } else if (inScene(t, SCENES.mom)) {
     const slide = seg(t, SCENES.mom[0], SCENES.mom[0] + 0.3);
     const regards = t > 32.85;
@@ -627,7 +649,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
         <Panel side="L" cam={CAM_PL} slide={slide}>
           <DeskSet pizza />
           <Person s={{ expr: regards ? "frozen" : "calm", phone: "ear", headTurn: 0.05, headTilt: regards ? -0.1 : 0 }} />
-          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: t > 33.6 ? "alarm" : "calm", alarm: t > 33.6 ? 0.4 : 0, scale: 0.95, look: [-0.6, -0.4, 0] }} />
+          <BrainAt t={t} b={{ pos: BRAIN_PANEL, expr: t > 33.6 ? "alarm" : "calm", alarm: t > 33.6 ? 0.4 : 0, scale: 0.85, look: [-0.6, -0.4, 0] }} />
         </Panel>
         <Panel side="R" cam={CAM_PR} slide={slide}>
           <KitchenSet />
