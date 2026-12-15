@@ -1,0 +1,63 @@
+[
+ {
+  "id": "l01_brain",
+  "start": 0.1
+ },
+ {
+  "id": "l02_barista",
+  "start": 2.4
+ },
+ {
+  "id": "l03_brain",
+  "start": 4.7
+ },
+ {
+  "id": "l04_leo",
+  "start": 7.92
+ },
+ {
+  "id": "l05_barista",
+  "start": 9.6
+ },
+ {
+  "id": "l06_leo",
+  "start": 12.0
+ },
+ {
+  "id": "l07_brain",
+  "start": 14.05
+ },
+ {
+  "id": "l08_barista",
+  "start": 16.2
+ },
+ {
+  "id": "l09_brain",
+  "start": 18.3
+ },
+ {
+  "id": "l10_barista",
+  "start": 20.95
+ },
+ {
+  "id": "l11_woman",
+  "start": 23.3
+ },
+ {
+  "id": "l12_brain",
+  "start": 25.1,
+  "gain": 0.9
+ },
+ {
+  "id": "l13_barista",
+  "start": 27.2
+ },
+ {
+  "id": "l14_leo",
+  "start": 29.05
+ },
+ {
+  "id": "l15_brain",
+  "start": 30.95
+ }
+]
