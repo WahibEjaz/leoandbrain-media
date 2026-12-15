@@ -48,7 +48,7 @@ Status values: IN PROGRESS (a run started it; the next run continues it), YOUTUB
 - Skills used: graphify, composio-account-guard, hook-writer, storytelling-and-narrative, short-form-video-script, humanize-writing, remotion-best-practices (pipeline rules), instagram-reels-publishing, youtube-publishing-and-metadata, youtube-shorts.
 
 ## Ep04 "The barista got his name wrong."
-- Status: IN PROGRESS (run of 15 Dec 2026, 16:53 PKT)
+- Status: YOUTUBE PENDING (run of 15 Dec 2026, 16:53 PKT). Instagram POSTED 15 Dec 2026, 17:25 PKT: https://www.instagram.com/reel/Dg-BgW7BUuF/ (media id 18041568086855364). YouTube upload next.
 - Premises considered: barista writes CLEO on his cup and he becomes Cleo (picked); self-checkout "unexpected item in the bagging area"; waving back at someone who was waving at the person behind; card declined (it was the library card); neighbour's wifi named "LEO WE CAN HEAR YOU SINGING"; stomach growling in a silent library; a stranger sitting next to him on an empty bus.
 - Premise: the barista calls "Cleo?" and Leo is too awkward to correct her, so he becomes Cleo.
 - Hook (cold open): Leo frozen with a cup that says CLEO, the Brain glowing with a "HELLO my name is CLEO" sticker: "Leo is gone. We're CLEO now!"
