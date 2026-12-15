@@ -19,4 +19,4 @@ export const BRAIN = {
 } as const;
 
 export type LeoExpression = "calm" | "awkward_smile" | "frozen" | "panic" | "sad";
-export type BrainExpression = "calm" | "alarm" | "smug";
+export type BrainExpression = "calm" | "alarm" | "smug" | "sad";

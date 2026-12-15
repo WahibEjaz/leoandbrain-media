@@ -92,11 +92,12 @@ const glowTexture = () => {
 
 const FACE: Record<
   BrainExpression,
-  { eye: number; pupil: number; browAngle: number; browY: number; lid: number; mouth: "smile" | "o" | "smirk" }
+  { eye: number; pupil: number; browAngle: number; browY: number; lid: number; mouth: "smile" | "o" | "smirk" | "frown" }
 > = {
   calm: { eye: 1, pupil: 0.06, browAngle: 0.12, browY: 0.22, lid: 0, mouth: "smile" },
   alarm: { eye: 1.25, pupil: 0.04, browAngle: -0.45, browY: 0.27, lid: 0, mouth: "o" },
   smug: { eye: 1, pupil: 0.06, browAngle: 0.28, browY: 0.2, lid: 1, mouth: "smirk" },
+  sad: { eye: 1.05, pupil: 0.06, browAngle: -0.4, browY: 0.24, lid: 0.45, mouth: "frown" },
 };
 
 const BrainEye: React.FC<{ x: number; scale: number; pupil: number; lid: number; look: V3 }> = ({
@@ -120,8 +121,16 @@ const BrainEye: React.FC<{ x: number; scale: number; pupil: number; lid: number;
   </group>
 );
 
-const BrainMouth: React.FC<{ shape: "smile" | "o" | "smirk" }> = ({ shape }) => {
+const BrainMouth: React.FC<{ shape: "smile" | "o" | "smirk" | "frown" }> = ({ shape }) => {
   const z = 0.5;
+  if (shape === "frown") {
+    return (
+      <mesh position={[0, -0.2, z]} scale={[0.9, 0.7, 1]}>
+        <torusGeometry args={[0.07, 0.018, 6, 16, Math.PI]} />
+        <meshBasicMaterial color="#3A0A1E" />
+      </mesh>
+    );
+  }
   if (shape === "o") {
     return (
       <mesh position={[0, -0.17, z]} scale={[0.8, 1.1, 0.4]}>

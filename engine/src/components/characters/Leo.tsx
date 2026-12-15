@@ -14,7 +14,7 @@ export type LeoLook = {
   topShade: string;
   pants: string;
   shoe: string;
-  hairStyle: "leo" | "bun" | "bald" | "slick";
+  hairStyle: "leo" | "bun" | "bald" | "slick" | "pony";
   // side-character extras (all optional; Leo uses none of them)
   outfit?: "hoodie" | "shirt"; // shirt = collar, no hood, pocket or drawstrings
   tie?: string; // tie color (shirt outfit)
@@ -154,6 +154,16 @@ const HAIR_BUN: Array<{ p: V3; r: V3; s: V3; size: number }> = [
   { p: [0, 0.66, -0.22], r: [0.3, 0, 0], s: [1, 0.85, 1], size: 0.24 },
 ];
 
+// Ponytail for side characters: the bun's fringe and side locks, with a tail hanging at the back.
+const HAIR_PONY: Array<{ p: V3; r: V3; s: V3; size: number }> = [
+  { p: [-0.2, 0.44, 0.31], r: [0.7, 0.3, 0.55], s: [1.25, 0.45, 0.9], size: 0.22 },
+  { p: [0.2, 0.44, 0.31], r: [0.7, -0.3, -0.55], s: [1.25, 0.45, 0.9], size: 0.22 },
+  { p: [-0.53, 0.1, -0.02], r: [0, 0, 0.12], s: [0.5, 1.3, 0.85], size: 0.26 },
+  { p: [0.53, 0.1, -0.02], r: [0, 0, -0.12], s: [0.5, 1.3, 0.85], size: 0.26 },
+  { p: [0, 0.32, -0.6], r: [0.3, 0, 0], s: [0.8, 0.8, 0.8], size: 0.2 },
+  { p: [0, -0.05, -0.78], r: [-0.35, 0, 0], s: [0.65, 1.7, 0.65], size: 0.22 },
+];
+
 // Slick side-parted hair (no fringe).
 const HAIR_SLICK: Array<{ p: V3; r: V3; s: V3; size: number }> = [
   { p: [0.06, 0.5, 0.2], r: [0.35, 0, -0.12], s: [1.7, 0.42, 1.15], size: 0.27 },
@@ -246,7 +256,7 @@ export const Head: React.FC<{
 }> = ({ expression, tilt, turn, y = LEO.headY, snow = 0, blush = 0, tears = 0, children }) => {
   const f = FACE[expression];
   const L = useLook();
-  const hair = L.hairStyle === "bun" ? HAIR_BUN : L.hairStyle === "slick" ? HAIR_SLICK : L.hairStyle === "bald" ? HAIR_BALD : HAIR;
+  const hair = L.hairStyle === "bun" ? HAIR_BUN : L.hairStyle === "pony" ? HAIR_PONY : L.hairStyle === "slick" ? HAIR_SLICK : L.hairStyle === "bald" ? HAIR_BALD : HAIR;
   return (
     <group position={[0, y, 0.02]} rotation={[tilt, turn, 0]}>
       <mesh scale={[1, 1.06, 0.97]} castShadow receiveShadow>
@@ -273,7 +283,7 @@ export const Head: React.FC<{
           <Mat color={L.hair} />
         </mesh>
       ))}
-      {L.hairStyle === "bun"
+      {L.hairStyle === "bun" || L.hairStyle === "pony"
         ? [-1, 1].map((sd) => (
             // small lashes at the outer corners
             <mesh key={`lash${sd}`} position={[sd * 0.245, 0.06, faceZ(0.245, 0.06, 0.0)]} rotation={[0, sd * 0.5, sd * -0.6]}>

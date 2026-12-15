@@ -11,6 +11,8 @@ import { Episode02, Cover02 } from "./episodes/Ep02_HeldTheDoor/Episode02";
 import { DURATION as DURATION02 } from "./episodes/Ep02_HeldTheDoor/script";
 import { Episode03, Cover03 } from "./episodes/Ep03_LoveYouBye/Episode03";
 import { DURATION as DURATION03 } from "./episodes/Ep03_LoveYouBye/script";
+import { Episode04, Cover04 } from "./episodes/Ep04_Cleo/Episode04";
+import { DURATION as DURATION04 } from "./episodes/Ep04_Cleo/script";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -21,6 +23,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Ep02" component={Episode02} durationInFrames={Math.round(DURATION02 * FPS)} fps={FPS} width={1080} height={1920} />
       <Composition id="Ep03" component={Episode03} durationInFrames={Math.round(DURATION03 * FPS)} fps={FPS} width={1080} height={1920} />
       <Still id="Cover03" component={Cover03} width={1080} height={1920} />
+      <Composition id="Ep04" component={Episode04} durationInFrames={Math.round(DURATION04 * FPS)} fps={FPS} width={1080} height={1920} />
+      <Still id="Cover04" component={Cover04} width={1080} height={1920} />
       <Composition id="CharTest" component={CharTest} durationInFrames={30} fps={30} width={1080} height={1920} />
       <Still id="LookSetup" component={LookSetup} width={1080} height={1920} />
       <Still id="CastSheet" component={CastSheet} width={1080} height={1920} />
