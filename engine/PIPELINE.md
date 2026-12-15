@@ -77,3 +77,9 @@ WORKING (10 Dec 2026) through the owner's own Google Cloud app. The owner connec
 - 14 Dec 2026: a flat prop (pizza dough) seen from a level camera is edge-on and disappears; tilt it about 0.75 rad toward the camera.
 - 14 Dec 2026: ElevenLabs clips that start with "..." carry about 1 s of breathy near-silence that silenceremove at -45 dB keeps; trim it by hand. Long pauses inside a line can be shortened with a small envelope script; a line that should be interrupted can be cut in the mix with a `cut` value in `audio/epNN_lines.json` (see mix_ep03.py).
 - 14 Dec 2026: two-pass loudnorm (I -14, TP -2.2) landed at -14.6 LUFS and -1.9 dBTP in the final MP4.
+- 15 Dec 2026: coffee shop set and props are in `components/scenes/CafeSet.tsx` (CafeSet with `party`, Cup with a handwritten name, NameSticker for the Brain, Cake, PartyHat). Canvas text in a webfont (Permanent Marker) must wait for `document.fonts.load` under `delayRender`, or the texture bakes a fallback font for good.
+- 15 Dec 2026: Leo's rig has hairStyle "pony" (fringe, side locks, ponytail, lashes) for side characters. A cap over a bun or ponytail hides the hair and a female side character reads as male; show the hair.
+- 15 Dec 2026: wall signs high up sit behind the title card, and the floating Brain covers wall text behind it (it projects about 1.25x higher onto the back wall). Keep wall text between the title card's bottom (about 345 px) and the Brain, and check it in a still. Time tags work best left-aligned at top about 515.
+- 15 Dec 2026: summing voices, music and SFX clipped the raw mix at 0 dBTP. Scale the raw mix to a 0.89 peak before the two-pass loudnorm (I -14, TP -2.2); the final MP4 measured -14.5 LUFS and -2.1 dBTP.
+- 15 Dec 2026: a 33 s single-canvas cafe episode took about 17 minutes to render at concurrency 1 (990 frames), and the whole run took about 35 minutes, so the posts went live at about 17:25 PKT.
+
