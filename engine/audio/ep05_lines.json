@@ -1,0 +1,73 @@
+[
+ {
+  "id": "l01_brain",
+  "start": 0.15
+ },
+ {
+  "id": "l02_machine",
+  "start": 3.6,
+  "gain": 0.9
+ },
+ {
+  "id": "l03_brain",
+  "start": 5.75
+ },
+ {
+  "id": "l02_machine_b",
+  "start": 10.75,
+  "file": "l02_machine",
+  "gain": 0.9
+ },
+ {
+  "id": "l04_brain",
+  "start": 12.9
+ },
+ {
+  "id": "l05_brain",
+  "start": 15.0
+ },
+ {
+  "id": "l06_brain",
+  "start": 16.1
+ },
+ {
+  "id": "l07_leo",
+  "start": 18.05
+ },
+ {
+  "id": "l02_machine_c",
+  "start": 19.7,
+  "file": "l02_machine",
+  "cut": 0.92,
+  "gain": 0.9
+ },
+ {
+  "id": "l08_brain",
+  "start": 20.65
+ },
+ {
+  "id": "l09_leo",
+  "start": 22.05
+ },
+ {
+  "id": "l10_staff",
+  "start": 26.15
+ },
+ {
+  "id": "l11_brain",
+  "start": 27.85
+ },
+ {
+  "id": "l12_machine",
+  "start": 29.45,
+  "gain": 0.9
+ },
+ {
+  "id": "l13_brain",
+  "start": 30.75
+ },
+ {
+  "id": "l14_brain",
+  "start": 35.15
+ }
+]
