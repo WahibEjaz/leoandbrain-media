@@ -673,18 +673,18 @@ export const Cover05: React.FC = () => (
       <ShopShot
         s={{
           t: 0.4,
-          cam: { pos: [0.55, 3.25, 11.6], target: [0.55, 3.15, -0.2], fov: 30 },
+          cam: { pos: [0.6, 3.1, 10.6], target: [0.6, 3.55, -0.2], fov: 30 },
           screen: "error",
           light: "red",
           flash: 1,
-          leo: { pos: LEO_P, rotY: LEO_R, expr: "frozen", headTurn: -0.35, headTilt: -0.05, hands: { left: [-0.55, 0.9, 0.45], right: [0.55, 0.9, 0.45], curl: 0.2, twist: 0 } },
+          leo: { pos: LEO_P, rotY: LEO_R, expr: "panic", headTurn: -0.35, headTilt: -0.05, hands: { left: [-0.55, 0.9, 0.45], right: [0.55, 0.9, 0.45], curl: 0.2, twist: 0 } },
           bag: bagOnScale(),
           brain: BRAIN_SITTING(0.4, { expr: "alarm", alarm: 0.85, look: [-0.5, 0, 0], arms: { left: [-0.4, 0.5, 0.3], right: [0.4, 0.5, 0.3] } }),
         }}
       />
     </AbsoluteFill>
     <RedPulse o={0.35} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1170, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           backgroundColor: "#FFFFFF",
