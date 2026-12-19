@@ -1,0 +1,105 @@
+[
+ {
+  "id": "l01_brain",
+  "start": 0.15
+ },
+ {
+  "id": "l02_cw",
+  "start": 2.75,
+  "gain": 1.0
+ },
+ {
+  "id": "l03_leo",
+  "start": 3.7
+ },
+ {
+  "id": "l04_brain",
+  "start": 6.1
+ },
+ {
+  "id": "l05_brain",
+  "start": 7.1
+ },
+ {
+  "id": "l06_leo",
+  "start": 8.0
+ },
+ {
+  "id": "l08_brain",
+  "start": 9.4
+ },
+ {
+  "id": "l07_cw",
+  "start": 10.3,
+  "gain": 1.0
+ },
+ {
+  "id": "l09_brain",
+  "start": 12.55
+ },
+ {
+  "id": "l10_leo",
+  "start": 13.95
+ },
+ {
+  "id": "l11_brain",
+  "start": 15.8
+ },
+ {
+  "id": "l12_brain",
+  "start": 17.3
+ },
+ {
+  "id": "l13_cw",
+  "start": 20.0,
+  "gain": 1.0
+ },
+ {
+  "id": "l14_leo",
+  "start": 21.3
+ },
+ {
+  "id": "l15_brain",
+  "start": 24.55
+ },
+ {
+  "id": "l16_cw",
+  "start": 26.95,
+  "gain": 1.0
+ },
+ {
+  "id": "l17_brain",
+  "start": 28.15
+ },
+ {
+  "id": "l18_leo",
+  "start": 29.05
+ },
+ {
+  "id": "l19_cw",
+  "start": 31.0,
+  "gain": 1.0
+ },
+ {
+  "id": "l20_cw",
+  "start": 31.75,
+  "gain": 1.0
+ },
+ {
+  "id": "l21_leo",
+  "start": 31.9
+ },
+ {
+  "id": "l22_leo",
+  "start": 34.15
+ },
+ {
+  "id": "l23_cw",
+  "start": 34.7,
+  "gain": 1.0
+ },
+ {
+  "id": "l24_brain",
+  "start": 35.45
+ }
+]

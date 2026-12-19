@@ -266,9 +266,9 @@ export const Bench: React.FC<{ position: V3; rotationY?: number }> = ({ position
   </group>
 );
 
-export type StreetProps = { doorL?: number; doorR?: number; night?: number; snow?: number; farSide?: boolean; children?: React.ReactNode };
+export type StreetProps = { doorL?: number; doorR?: number; night?: number; snow?: number; farSide?: boolean; furniture?: boolean; children?: React.ReactNode };
 
-export const StreetScene: React.FC<StreetProps> = ({ doorL = 0, doorR = 0, night = 0, snow = 0, farSide: showFar = true, children }) => {
+export const StreetScene: React.FC<StreetProps> = ({ doorL = 0, doorR = 0, night = 0, snow = 0, farSide: showFar = true, furniture = true, children }) => {
   const buildingsR = useMemo(() => {
     const out: { x: number; w: number; h: number; c: string; seed: number }[] = [];
     let x = 8.6;
@@ -342,10 +342,10 @@ export const StreetScene: React.FC<StreetProps> = ({ doorL = 0, doorR = 0, night
       {showFar && farSide.map((b, i) => (
         <Building key={`f${i}`} x={b.x} w={b.w} h={b.h} color={b.c} z={31} flip night={night} seed={b.seed} />
       ))}
-      {[-16, 13, 35, 57, 79, 101, 137, 159, 181, 203, 225].map((x) => (
+      {furniture && [-16, 13, 35, 57, 79, 101, 137, 159, 181, 203, 225].map((x) => (
         <LampPost key={`lp${x}`} x={x} z={5.4} night={night} />
       ))}
-      {[-10, 24, 46, 68, 172, 194, 216, 238].map((x, i) => (
+      {furniture && [-10, 24, 46, 68, 172, 194, 216, 238].map((x, i) => (
         <Tree key={`t${x}`} x={x} z={5.2} s={0.95 + rnd(i + 400) * 0.25} snow={snow} />
       ))}
       {children}
