@@ -614,8 +614,8 @@ export const Cover06: React.FC = () => (
       <WalkShot
         s={{
           t: 0.6,
-          cam: { pos: [8.0, 3.2, 7.3], target: [0, 3.75, 3.2], fov: 30 },
-          sx: 15,
+          cam: { pos: [10.6, 4.65, 8.65], target: [0, 4.1, 3.15], fov: 30 },
+          sx: 48,
           night: 0.3,
           ...walkers(0.6, { leo: { expr: "panic", headTurn: -0.25 }, cw: { expr: "awkward_smile" } }, true),
           brain: { pos: BRAIN_W, rot: brainRot, expr: "alarm", alarm: 0.85, look: [0.4, 0, 0], arms: ALARM_ARMS(0.6) },
