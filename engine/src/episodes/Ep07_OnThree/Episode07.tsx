@@ -663,13 +663,14 @@ export const Cover07: React.FC = () => (
     <AbsoluteFill>
       <GroupShot
         t={1.2}
-        cam={{ pos: [0.6, 3.55, 10.4], target: [0.6, 3.05, -0.8], fov: 30 }}
-        fam={withF(base(), { leo: { expr: "panic", headTilt: -0.05 } })}
-        brain={{ pos: [0.72, 4.85, -1.1], expr: "alarm", alarm: 0.85, look: [0.3, -0.2, 0], arms: ALARM_ARMS(1.2) }}
+        cam={{ pos: [1.35, 3.6, 13.6], target: [1.35, 3.35, 0], fov: 30 }}
+        fam={withF(base(), { leo: { expr: "panic", hands: CHEEKS, headTilt: -0.05 } })}
+        brain={{ pos: BRAIN_P, expr: "alarm", alarm: 0.85, look: [0.3, -0.2, 0], arms: ALARM_ARMS(1.2) }}
       />
     </AbsoluteFill>
     <RedPulse o={0.22} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", justifyContent: "center" }}>
+    <Count t={1} t0={0} t1={9} n="2" x={250} y={560} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1190, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           backgroundColor: "#FFFFFF",
