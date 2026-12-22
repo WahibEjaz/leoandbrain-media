@@ -51,6 +51,15 @@ QA gate: 1080x1920, 30 fps, yuv420p, audio present, loudness about -14 LUFS, a 2
 3. YouTube: ONLY through `tools/yt_upload.py` (owner's own Google Cloud app, connection `ca_TcLulyH2CfPE`, see "YouTube upload status"). Write meta.json (title ending `#shorts`, description, tags), run `python3 tools/yt_upload.py --check`, then `python3 tools/yt_upload.py <mp4> meta.json`, wait 5 minutes and run `--verify <id>`. Never use `YOUTUBE_UPLOAD_VIDEO` through the Composio MCP.
 4. Update the ledger and the learnings doc.
 
+## FORMAT TEST: share and loop (owner approved 22 Dec 2026, Ep08 onward for 2 weeks)
+Baseline and diagnosis: reports/baseline-2026-12-22.md. Every Short stalled at 1,000 to 2,000 views: the opening is fine, but the middle (seconds 7 to 18) loses viewers faster than similar Shorts, nobody rewatches (average view under 100%), and shares, saves and comments are almost zero. Rules for every episode during the test:
+1. LENGTH 20 to 28 seconds (hard cap 28). The Brain's escalation starts by second 5. No stretch longer than about 3 seconds without a new joke, visual gag or turn. Cut any line that only explains.
+2. LOOP ENDING: the last line is a hard punchline in the final second, then cut straight to the opening frame (same framing, same pose) so the end flows into the start. No outro, no fade, no hold after the punchline.
+3. SHARE MOMENT: one on-screen card, tied to the joke and inside the safe zone, in the form "send this to the friend who ..." (specific and funny, under 10 words), shown for about 1.5 seconds near the turn, never over the punchline. The caption keeps its share ask too.
+4. FIRST COMMENT: right after posting, post one A-or-B question that fits the episode (for example "On three or after three? A or B") as the first comment: Instagram with INSTAGRAM_POST_IG_MEDIA_COMMENTS (account instagram_croon-dasi), YouTube with `tools/yt_upload.py --comment <id> "<text>"`. The APIs cannot pin comments; the owner may pin them by hand. If a comment fails, note it and carry on.
+5. Record in the ledger entry: length, the share line, the loop line and the comment question.
+6. Do NOT do a stats review during the test: the owner will start the 2-week review himself.
+
 ## YouTube upload status
 WORKING (10 Dec 2026) through the owner's own Google Cloud app. The owner connected @leoandbrain to his custom Composio auth config `youtube-ukvfsf` (ac_UfF40RWbV3Dk); the Leo connection is `ca_TcLulyH2CfPE`. Uploads go through the Composio proxy with the owner's Composio API key, using `engine/tools/yt_upload.py` (env COMPOSIO_KEY and YT_CONNECTION). The key lives only in the scheduled task prompt, never in this repo. First upload this way: Ep02 ShOdUJ9YHtY, processed and still public after 6 minutes.
 - Always run `--check` first: it must print channel UCOwSzv2D5yWG_q3EEEvpWww (@leoandbrain), otherwise upload nothing.

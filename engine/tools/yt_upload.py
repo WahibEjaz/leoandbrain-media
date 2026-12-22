@@ -8,6 +8,7 @@ Usage:
   COMPOSIO_KEY=... YT_CONNECTION=ca_TcLulyH2CfPE python3 yt_upload.py video.mp4 meta.json
   COMPOSIO_KEY=... YT_CONNECTION=ca_TcLulyH2CfPE python3 yt_upload.py --check
   COMPOSIO_KEY=... YT_CONNECTION=ca_TcLulyH2CfPE python3 yt_upload.py --verify VIDEO_ID
+  COMPOSIO_KEY=... YT_CONNECTION=ca_TcLulyH2CfPE python3 yt_upload.py --comment VIDEO_ID "first comment text"
 
 meta.json: {"title": ..., "description": ..., "tags": [...]}  (category 23, public, not made for kids)
 Never write the key into this repo.
@@ -55,6 +56,16 @@ def verify(video_id):
     return it["status"].get("uploadStatus") in ("uploaded", "processed")
 
 
+def comment(video_id, text):
+    check_channel()
+    out = proxy("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", "POST",
+                {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}})
+    data = out.get("data") or {}
+    if not data.get("id"):
+        raise SystemExit(f"comment failed: {json.dumps(out)[:500]}")
+    print("comment posted:", data["id"])
+
+
 def upload(path, meta):
     check_channel()
     size = os.path.getsize(path)
@@ -77,6 +88,8 @@ def upload(path, meta):
 if __name__ == "__main__":
     if sys.argv[1] == "--check":
         check_channel()
+    elif sys.argv[1] == "--comment":
+        comment(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "--verify":
         sys.exit(0 if verify(sys.argv[2]) else 1)
     else:
