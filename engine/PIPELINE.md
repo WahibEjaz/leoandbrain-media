@@ -60,6 +60,21 @@ Baseline and diagnosis: reports/baseline-2026-12-22.md. Every Short stalled at 1
 5. Record in the ledger entry: length, the share line, the loop line and the comment question.
 6. Do NOT do a stats review during the test: the owner will start the 2-week review himself.
 
+## TIMELY EPISODES (owner, 22 Dec 2026, after Ep07 "Mom said on three")
+The owner liked the Christmas family-photo episode and wants more episodes tied to what is happening right now. For every run:
+1. Look at the post date and the next 3 days. If a widely shared moment is on (holiday, season, new year, exams, payday, a big shared day), build the story around a small overthinking moment INSIDE it (Leo's tiny awkward problem, not the event itself). If nothing fits, write an evergreen story.
+2. Name the moment in the title card, caption and title, so it is searchable (for example "New Year's Eve countdown").
+3. Never politics, religion debates, tragedies, wars, disasters or news about real people. Greeting days only as warm, inclusive, light jokes.
+4. The no-repeat rule still wins: a new premise every time, even inside the same holiday.
+Upcoming moments in the test window (check the date on each run):
+- 24 Dec, Christmas Eve: gift wrapping, last-minute gift shopping, "Secret Santa" gift reveal.
+- 25 Dec, Christmas Day. Also Quaid-e-Azam Day in Pakistan; avoid political angles.
+- 26 to 30 Dec: the week between the holidays (what day is it, leftovers, returning gifts).
+- 31 Dec, New Year's Eve: the countdown, the midnight hug or kiss, the "Happy New Year" text to everyone.
+- 1 to 3 Jan: New Year resolutions, the first gym day, writing the wrong year on things.
+- 5 Jan: back to work or school after the holidays ("how was your break?").
+Already used, do not repeat: the family Christmas photo "on three" (Ep07).
+
 ## YouTube upload status
 WORKING (10 Dec 2026) through the owner's own Google Cloud app. The owner connected @leoandbrain to his custom Composio auth config `youtube-ukvfsf` (ac_UfF40RWbV3Dk); the Leo connection is `ca_TcLulyH2CfPE`. Uploads go through the Composio proxy with the owner's Composio API key, using `engine/tools/yt_upload.py` (env COMPOSIO_KEY and YT_CONNECTION). The key lives only in the scheduled task prompt, never in this repo. First upload this way: Ep02 ShOdUJ9YHtY, processed and still public after 6 minutes.
 - Always run `--check` first: it must print channel UCOwSzv2D5yWG_q3EEEvpWww (@leoandbrain), otherwise upload nothing.
