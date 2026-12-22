@@ -16,7 +16,8 @@ export type LeoLook = {
   shoe: string;
   hairStyle: "leo" | "bun" | "bald" | "slick" | "pony";
   // side-character extras (all optional; Leo uses none of them)
-  outfit?: "hoodie" | "shirt"; // shirt = collar, no hood, pocket or drawstrings
+  outfit?: "hoodie" | "shirt" | "sweater"; // shirt = collar, no hood, pocket or drawstrings; sweater = knitted Christmas jumper
+  knit?: string; // sweater pattern colour (band, snowflake, hem, cuffs)
   tie?: string; // tie color (shirt outfit)
   apron?: string; // apron color
   glasses?: string; // frame color
@@ -68,7 +69,8 @@ type Face = {
   browAngle: number; // + inner ends up (worried), - inner ends down (stern)
   browY: number;
   eyeScale: [number, number];
-  mouth: "flat" | "smile" | "awkward" | "open" | "frown";
+  eyeScaleR?: [number, number]; // the other eye, when it differs (a wink)
+  mouth: "flat" | "smile" | "awkward" | "open" | "frown" | "shout" | "tongue";
 };
 
 const FACE: Record<LeoExpression, Face> = {
@@ -77,6 +79,10 @@ const FACE: Record<LeoExpression, Face> = {
   frozen: { browAngle: 0.05, browY: 0.16, eyeScale: [1.1, 1.2], mouth: "flat" },
   panic: { browAngle: 0.42, browY: 0.17, eyeScale: [1.15, 1.3], mouth: "open" },
   sad: { browAngle: 0.5, browY: 0.15, eyeScale: [1, 0.85], mouth: "frown" },
+  blink: { browAngle: 0.1, browY: 0.11, eyeScale: [1.15, 0.12], mouth: "open" },
+  shout: { browAngle: -0.05, browY: 0.18, eyeScale: [1.15, 1.25], mouth: "shout" },
+  deadpan: { browAngle: -0.02, browY: 0.08, eyeScale: [1.1, 0.5], mouth: "flat" },
+  silly: { browAngle: 0.3, browY: 0.16, eyeScale: [1.15, 1.3], eyeScaleR: [1.2, 0.12], mouth: "tongue" },
 };
 
 const R = LEO.headRadius;
@@ -114,6 +120,38 @@ const Mouth: React.FC<{ shape: Face["mouth"] }> = ({ shape }) => {
         <sphereGeometry args={[0.06, 14, 10]} />
         <meshStandardMaterial color="#4A1E1A" roughness={0.6} />
       </mesh>
+    );
+  }
+  if (shape === "shout") {
+    return (
+      <group position={[0, y - 0.04, z - 0.015]}>
+        <mesh scale={[2.15, 2.35, 0.45]}>
+          <sphereGeometry args={[0.065, 16, 12]} />
+          <meshStandardMaterial color="#4A1E1A" roughness={0.6} />
+        </mesh>
+        <mesh position={[0, 0.098, 0.014]} scale={[1.75, 0.36, 0.3]}>
+          <sphereGeometry args={[0.065, 12, 8]} />
+          <meshStandardMaterial color="#FFFFFF" roughness={0.5} />
+        </mesh>
+        <mesh position={[0, -0.078, 0.014]} scale={[1.35, 0.5, 0.3]}>
+          <sphereGeometry args={[0.065, 12, 8]} />
+          <meshStandardMaterial color="#E86A7A" roughness={0.6} />
+        </mesh>
+      </group>
+    );
+  }
+  if (shape === "tongue") {
+    return (
+      <group position={[0.02, y, z - 0.01]}>
+        <mesh scale={[1.1, 0.75, 0.4]}>
+          <sphereGeometry args={[0.06, 14, 10]} />
+          <meshStandardMaterial color="#4A1E1A" roughness={0.6} />
+        </mesh>
+        <mesh position={[0.01, -0.075, 0.035]} rotation={[0.5, 0, 0.15]} scale={[0.85, 1.25, 0.45]}>
+          <sphereGeometry args={[0.065, 14, 10]} />
+          <meshStandardMaterial color="#F06C84" roughness={0.6} />
+        </mesh>
+      </group>
     );
   }
   if (shape === "flat") {
@@ -299,7 +337,7 @@ export const Head: React.FC<{
         </mesh>
       ) : null}
       <Eye x={-0.18} scale={f.eyeScale} />
-      <Eye x={0.18} scale={f.eyeScale} />
+      <Eye x={0.18} scale={f.eyeScaleR ?? f.eyeScale} />
       <Brow side={-1} f={f} />
       <Brow side={1} f={f} />
       <Mouth shape={f.mouth} />
@@ -349,6 +387,42 @@ const useTorsoGeometry = () =>
     return new LatheGeometry(pts, 12);
   }, []);
 
+// Christmas jumper details: roll neck, a knitted chest band with diamonds and a snowflake on the front.
+const SweaterKnit: React.FC = () => {
+  const L = useLook();
+  const knit = L.knit ?? "#F4F1EA";
+  return (
+    <group>
+      <mesh position={[0, 1.1, 0.01]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.8, 1]}>
+        <torusGeometry args={[0.215, 0.06, 6, 14]} />
+        <Mat color={L.topShade} />
+      </mesh>
+      <mesh position={[0, 0.74, 0]} scale={[1, 1, 0.665]}>
+        <cylinderGeometry args={[0.508, 0.506, 0.15, 14]} />
+        <Mat color={knit} />
+      </mesh>
+      {[-0.32, -0.16, 0, 0.16, 0.32].map((x, i) => (
+        <mesh key={i} position={[x, 0.74, Math.sqrt(Math.max(0, 0.507 ** 2 - x * x)) * 0.665 + 0.005]} rotation={[0, x * 1.3, Math.PI / 4]}>
+          <boxGeometry args={[0.065, 0.065, 0.02]} />
+          <Mat color={i % 2 ? "#2E8B57" : L.top} />
+        </mesh>
+      ))}
+      <group position={[0, 0.4, 0.308]} rotation={[-0.04, 0, 0]}>
+        {[0, Math.PI / 3, -Math.PI / 3].map((r, i) => (
+          <mesh key={i} rotation={[0, 0, r]}>
+            <boxGeometry args={[0.04, 0.24, 0.02]} />
+            <Mat color={knit} />
+          </mesh>
+        ))}
+        <mesh>
+          <icosahedronGeometry args={[0.035, 0]} />
+          <Mat color={knit} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
 const Torso: React.FC = () => {
   const geo = useTorsoGeometry();
   const L = useLook();
@@ -365,9 +439,11 @@ const Torso: React.FC = () => {
       {/* hoodie hem band */}
       <mesh position={[0, 0.02, 0]} scale={[1, 1, 0.66]}>
         <cylinderGeometry args={[0.455, 0.455, 0.09, 12]} />
-        <Mat color={L.topShade} />
+        <Mat color={L.outfit === "sweater" ? L.knit ?? "#F4F1EA" : L.topShade} />
       </mesh>
-      {L.outfit === "shirt" ? (
+      {L.outfit === "sweater" ? (
+        <SweaterKnit />
+      ) : L.outfit === "shirt" ? (
         <>
           {/* collar points */}
           {[-1, 1].map((sd) => (
@@ -481,7 +557,7 @@ const Arm: React.FC<{ side: -1 | 1; hand: V3; curl?: number; twist?: number }> =
       {/* cuff */}
       <mesh position={wrist} quaternion={quat}>
         <cylinderGeometry args={[0.118, 0.118, 0.07, 9]} />
-        <Mat color={L.topShade} />
+        <Mat color={L.outfit === "sweater" ? L.knit ?? "#F4F1EA" : L.topShade} />
       </mesh>
       <group position={wrist} quaternion={quat}>
         <group rotation={[0, side * (twist ?? 0), 0]}>
