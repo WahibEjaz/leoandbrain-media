@@ -674,7 +674,7 @@ export const Cover08: React.FC = () => (
     </AbsoluteFill>
     <Snowfall t={3} n={22} />
     <RedPulse o={0.2} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1190, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1300, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           backgroundColor: "#FFFFFF",
