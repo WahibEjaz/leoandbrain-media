@@ -532,13 +532,14 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // Reel cover: Leo frozen with the empty box, the brain glowing red; title in the 3:4 grid-safe centre.
+const COVER_T = 1.05;
 export const Cover09: React.FC = () => (
   <AbsoluteFill style={{ background: KITCHEN_BG }}>
     <AbsoluteFill>
-      <KitchenHold t={1.2} cam={{ pos: [0.3, 3.75, 9.4], target: [0.3, 3.35, 0.45], fov: 30 }} n={1} talking leoExpr="frozen" />
+      <KitchenHold t={COVER_T} cam={{ pos: [0.3, 3.7, 12.0], target: [0.3, 3.25, 0.45], fov: 30 }} n={1} talking leoExpr="frozen" brainAlarm={1} />
     </AbsoluteFill>
     <RedPulse o={0.2} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1190, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1255, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           backgroundColor: "#FFFFFF",
