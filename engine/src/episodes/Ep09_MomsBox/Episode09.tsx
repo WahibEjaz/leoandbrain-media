@@ -4,6 +4,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { Leo, LeoLook, handFrame } from "../../components/characters/Leo";
 import { Brain } from "../../components/characters/Brain";
 import { CameraRig } from "../../components/scenes/CameraRig";
+import { CinematicFX, SoftboxKey, fxOn } from "../../components/scenes/Cinematic";
 import { Lights } from "../../dev/LookSetup";
 import { LeoKitchen, KITCHEN, MomDoorstep, GlassBox, Nugget, FryingPan, Flames, SmokePuffs, BOX } from "../../components/scenes/LeftoverSets";
 import { RBox } from "../../components/scenes/CallSets";
@@ -127,9 +128,10 @@ const POINT_ARMS = (t: number) => ({ left: [-0.62, 0.35 + Math.sin(t * 14) * 0.1
 
 const Canvas3D: React.FC<{ cam: Cam; children: React.ReactNode }> = ({ cam, children }) => (
   <ThreeCanvas width={1080} height={1920} camera={{ position: [0, 3, 12], fov: 30, near: 0.1, far: 300 }} gl={{ antialias: true, alpha: true }} flat shadows>
-    <Lights />
+    {fxOn() ? <SoftboxKey /> : <Lights />}
     <CameraRig position={cam.pos} target={cam.target} fov={cam.fov} />
     {children}
+    <CinematicFX focus={cam.target} />
   </ThreeCanvas>
 );
 const shakeCam = (cam: Cam, t: number, k: number): Cam =>

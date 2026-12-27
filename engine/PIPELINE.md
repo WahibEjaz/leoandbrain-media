@@ -60,6 +60,23 @@ Baseline and diagnosis: reports/baseline-2026-12-22.md. Every Short stalled at 1
 5. Record in the ledger entry: length, the share line, the loop line and the comment question.
 6. Do NOT do a stats review during the test: the owner will start the 2-week review himself.
 
+## CINEMATIC LOOK (owner, 27 Dec 2026: use the cinematic-blender skill for every video)
+The skill names ten effects. Blender/Cycles is far too slow for full episodes on this 2-CPU machine (about 6 minutes for ONE still), so the same ten effects are rebuilt in three.js in `src/components/scenes/Cinematic.tsx`. Read the cinematic-blender SKILL.md for what each effect should look like, then use the three.js versions:
+1. EVERY 3D canvas: `<SoftboxKey />` instead of the old `<Lights />` (effect 2: one big soft key from the left, soft shadows, warm bounce), and `<CinematicFX focus={cam.target} />` as the LAST child inside `<ThreeCanvas>` (effects 9 and 10: bloom on bright things, split-tone grade with cool shadows and warm highlights, light vignette). See Ep09 `Canvas3D` for the exact wiring.
+2. Per scene, add the 3 to 5 effects that suit it (more fight each other): `noisy(color, {amount, rough, bump})` materials for walls, floors, wood, boxes and food (effects 1, 3, 5; never on faces, eyes or text); `<Practical>` for anything that glows (fairy lights, a lamp, a phone or laptop screen, an oven, a candle) (effect 7); `<Steam t={t}>` for hot drinks, cooking, cold breath or smoke (effect 8); `<Scatter>` for snow, crumbs, confetti or leaves (effect 4); transmission/physical material only for water or glass (effect 6).
+3. Depth of field is OFF by default (`dof={0}`). Use `dof={0.6 to 1}` only on a close-up with real depth behind the subject. Leo, the Brain and any text on set must stay sharp.
+4. Check: `node tools/stills_ab.mjs EpNN <t1> <t2> ...` renders each time with the layer off and on (out/ab/). Look at both. Keep an effect only if it shows. Whites must stay clean and faces bright: the approved Bob-like look comes first, the effects only add depth and glow.
+5. Cost: about 0.7 s per frame instead of 0.45 s, so a 25 s episode renders in about 9 minutes. Still concurrency 1, still run tools/find_broken.py.
+6. Technical note: the @react-three/postprocessing wrapper draws nothing inside Remotion's ThreeCanvas; `Cinematic.tsx` uses a hand-built postprocessing EffectComposer that works. Draft renders can switch the layer off with inputProps `{"fx": false}`.
+
+## VIDEO QA WITH REA-VIDEO (owner, 27 Dec 2026: use the rea-video skill when making videos)
+`rea-video` (pip install --break-system-packages "rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video") breaks a video into shots, rhythm, packaging (captions, text pops) and sound. Use it on our OWN final MP4 before posting, as a second pair of eyes:
+1. `rea-video decompose out/epNN_final.mp4 -o out/rea_epNN --lang en --ocr-lang en` (about 2 to 3 minutes; no VLM, no paid calls). Read `out/rea_epNN/VIDEO.md`, then `video/timeline.md`, `video/rhythm.md`, `video/sound.md`, `video/packaging.md`, and look at `storyboard.jpg` and `audio.png`. Do not read breakdown.json.
+2. Check and fix before posting: the first change on screen within 1 second (hook); no stretch longer than about 3 seconds without a cut, a camera move or a new gag (rhythm key frames); every caption pop, title and share card lands with a sound effect or a beat (sound + packaging); captions inside the safe zone and on screen long enough to read; the last frame flows into the first (loop).
+3. Ignore its "AI or not" verdict and its remake plan for our own videos. NEVER run `rea-video remake-run`, `remake`, Capsule Cinema or any paid generation.
+4. When the owner shares a reference reel (for example a Bob episode), run the same breakdown on it and borrow structure and pacing only, never its jokes, drawings or characters.
+5. Note in the ledger entry what rea-video flagged and what was fixed.
+
 ## TIMELY EPISODES (owner, 22 Dec 2026, after Ep07 "Mom said on three")
 The owner liked the Christmas family-photo episode and wants more episodes tied to what is happening right now. For every run:
 1. Look at the post date and the next 3 days. If a widely shared moment is on (holiday, season, new year, exams, payday, a big shared day), build the story around a small overthinking moment INSIDE it (Leo's tiny awkward problem, not the event itself). If nothing fits, write an evergreen story.
