@@ -486,8 +486,8 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
     const tmPos: V3 = lerp3([dx + 0.85, 1.8, 0.6], [0.05, 1.8, 3.9], walk);
     const tmRot = lerp(-0.3, -1.25, easeInOut(seg(t, 16.8, 17.5)));
     const stride = walk > 0 && walk < 1 ? t * 9 : undefined;
-    const tmBase = toWorld(tmPos, tmRot, [0, 0.85, 0.62]);
-    const tmTip = toWorld(tmPos, tmRot, [-0.4, 0.1, -2.2]);
+    const tmBase = toWorld(tmPos, tmRot, [-0.62, 0.72, 0.28]);
+    const tmTip = toWorld(tmPos, tmRot, [-1.0, -1.55, -1.7]);
     const doorman: V3 = [deskX - 0.05, 1.8, deskZ - 0.8];
     const dmTalk = talking(t, "l14_door", 0.1);
     const trend = t >= 19.8;
@@ -528,7 +528,7 @@ export const EpisodeAt: React.FC<{ t: number }> = ({ t }) => {
             rotY: tmRot,
             stride,
             expr: talking(t, "l13_tree", 0.1) || t >= 19.8 ? "calm" : "deadpan",
-            hands: talking(t, "l13_tree", 0.1) ? { left: [-0.1, 0.8, 0.6], right: [0.62 + Math.sin(t * 16) * 0.1, 1.5, 0.35], curl: 0.2, twist: 0 } : { left: [-0.1, 0.8, 0.6], right: [0.12, 0.92, 0.66], curl: 1 },
+            hands: talking(t, "l13_tree", 0.1) ? { left: [-0.55, 0.72, 0.3], right: [0.62 + Math.sin(t * 16) * 0.1, 1.5, 0.35], curl: 0.6, twist: 0 } : { left: [-0.55, 0.72, 0.3], right: [0.6, -0.12, 0.08], curl: 0.7 },
             extra: (
               <>
                 <Beanie />

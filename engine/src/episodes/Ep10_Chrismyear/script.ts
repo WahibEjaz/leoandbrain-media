@@ -13,7 +13,7 @@ export const LINES: Line[] = [
   { id: "l05_leo", who: "leo", start: 5.6, dur: 1.33, chunks: [["I", "MEAN..."], ["HAPPY", "*NEW*", "*YEAR!*"]] },
   { id: "l06_lady", who: "lady", start: 7.05, dur: 0.82, chunks: [["IT'S", "*TUESDAY.*"]] },
   { id: "l07_brain", who: "brain", start: 8.0, dur: 1.32, chunks: [["TOO", "*EARLY!*"], ["SAY", "*BOTH!*"]] },
-  { id: "l08_leo", who: "leo", start: 9.45, dur: 1.98, chunks: [["MERRY", "CHRISTMAS", "AND"], ["A", "HAPPY", "NEW", "YEAR"], ["AND", "A—"]] },
+  { id: "l08_leo", who: "leo", start: 9.45, dur: 1.98, chunks: [["MERRY", "CHRISTMAS", "AND"], ["A", "HAPPY", "NEW", "YEAR"], ["AND", "A-"]] },
   { id: "l09_brain", who: "brain", start: 11.75, dur: 1.11, chunks: [["MIX", "THEM!"], ["*FAST!*"]] },
   { id: "l10_leo", who: "leo", start: 12.95, dur: 1.17, chunks: [["MERRY..."], ["*CHRISMYEAR?*"]] },
   { id: "l11_tree", who: "tree", start: 14.3, dur: 0.62, chunks: [["...BLESS", "*YOU.*"]] },

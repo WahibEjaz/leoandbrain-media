@@ -707,7 +707,7 @@ def norm_peak(x, p):
     m = np.max(np.abs(x)) + 1e-9
     return x / m * p
 
-out = mix_vox * 1.0 + norm_peak(mus, 0.17) + norm_peak(sfx, 0.45)
+out = mix_vox * 1.0 + norm_peak(mus, 0.23) + norm_peak(sfx, 0.45)
 f = int(0.008 * SR)
 out[:f] *= np.linspace(0, 1, f); out[-f:] *= np.linspace(1, 0, f)
 out = out / (np.max(np.abs(out)) + 1e-9) * 0.89
