@@ -1,0 +1,186 @@
+[
+ {
+  "id": "ca_10",
+  "start": 0.0,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_10",
+  "start": 0.03,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_09",
+  "start": 2.4,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_09",
+  "start": 2.43,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_08",
+  "start": 3.45,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_08",
+  "start": 3.48,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_07",
+  "start": 4.45,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_07",
+  "start": 4.48,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_06",
+  "start": 6.75,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_06",
+  "start": 6.78,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_05",
+  "start": 8.75,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_05",
+  "start": 8.78,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_04",
+  "start": 10.05,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_04",
+  "start": 10.08,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_03",
+  "start": 11.15,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_03",
+  "start": 11.18,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_02",
+  "start": 13.0,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_02",
+  "start": 13.03,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_01",
+  "start": 15.0,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_01",
+  "start": 15.03,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "ca_hny",
+  "start": 15.5,
+  "gain": 0.72,
+  "crowd": true
+ },
+ {
+  "id": "cb_hny",
+  "start": 15.53,
+  "gain": 0.62,
+  "crowd": true
+ },
+ {
+  "id": "b01_nobody",
+  "start": 0.3
+ },
+ {
+  "id": "b02a_taken",
+  "start": 3.08
+ },
+ {
+  "id": "b02b_taken",
+  "start": 3.9
+ },
+ {
+  "id": "b03_dog",
+  "start": 5.05
+ },
+ {
+  "id": "b04_date",
+  "start": 7.45
+ },
+ {
+  "id": "b05_anything",
+  "start": 9.2
+ },
+ {
+  "id": "l01_ow",
+  "start": 10.55
+ },
+ {
+  "id": "b06_loner",
+  "start": 11.6
+ },
+ {
+  "id": "g01_hny",
+  "start": 16.65
+ },
+ {
+  "id": "b07_handshake",
+  "start": 17.6
+ },
+ {
+  "id": "h01a_oops",
+  "start": 18.75
+ },
+ {
+  "id": "h01b_top",
+  "start": 19.75
+ },
+ {
+  "id": "b08_again",
+  "start": 20.45
+ }
+]
