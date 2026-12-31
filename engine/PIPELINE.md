@@ -90,7 +90,7 @@ Upcoming moments in the test window (check the date on each run):
 - 31 Dec, New Year's Eve: the countdown, the midnight hug or kiss, the "Happy New Year" text to everyone.
 - 1 to 3 Jan: New Year resolutions, the first gym day, writing the wrong year on things.
 - 5 Jan: back to work or school after the holidays ("how was your break?").
-Already used, do not repeat: the family Christmas photo "on three" (Ep07).
+Already used, do not repeat: the family Christmas photo "on three" (Ep07), the Christmas Eve surprise gift (Ep08), Mom's leftovers box (Ep09), Merry Christmas or Happy New Year in the lift (Ep10), nobody to hug at the New Year's Eve countdown (Ep11).
 
 ## YouTube upload status
 WORKING (10 Dec 2026) through the owner's own Google Cloud app. The owner connected @leoandbrain to his custom Composio auth config `youtube-ukvfsf` (ac_UfF40RWbV3Dk); the Leo connection is `ca_TcLulyH2CfPE`. Uploads go through the Composio proxy with the owner's Composio API key, using `engine/tools/yt_upload.py` (env COMPOSIO_KEY and YT_CONNECTION). The key lives only in the scheduled task prompt, never in this repo. First upload this way: Ep02 ShOdUJ9YHtY, processed and still public after 6 minutes.
@@ -160,3 +160,11 @@ WORKING (10 Dec 2026) through the owner's own Google Cloud app. The owner connec
 - 29 Dec 2026: a cut-off caption ("AND A-") had slipped in with a long dash and cost a render restart. Scan script.ts and the overlays for U+2014 and U+2013 before the full render.
 - 29 Dec 2026: rea-video's first run downloads about 220 MB of models and took about 4 minutes. It heard the lift muzak only faintly at about 12 dB under the voice; norm_peak 0.23 for a music bed keeps it audible under the dialogue.
 - 29 Dec 2026: a 23.35 s single-canvas episode with the cinematic layer (701 frames) rendered in about 11 minutes at concurrency 1; the whole run took about 43 minutes, so both posts went live at about 17:36 PKT.
+- 31 Dec 2026 (Ep11): two characters facing each other closer than about 1.3 units touch heads (radius 0.62) and read as a kiss. Couples meant to kiss: 1.2 apart. A handshake two-shot: 1.5 apart at rotY +-1.3, with the meeting hands at body [+-0.09, 0.9, 0.8] (Leo's `right`, her `left`); at 0.9 apart the faces merged.
+- 31 Dec 2026: a crowd countdown is two ElevenLabs voices saying "Ten!... Nine!... ... Happy New Year!" (about 100 characters each), split by loudness (-32 dB, 80 ms gaps) into one clip per number, plus a copy pitched up 6% and 25 ms late (`crowd` in audio/ep11_lines.json). Start each number after the Brain's previous line has finished, or the two talk over each other.
+- 31 Dec 2026: a prop the hero hugs in front of the camera hides his face. A chest-high prop (the cactus dome at about 2.7) with Leo behind it facing the camera keeps the face and the pain readable.
+- 31 Dec 2026: with a close, low camera (under about 10 units), a Brain above y 4.2 lands under the title card or off the edge. Put it beside the head (y about 3.9 to 4.2) and check that it is inside the frame edge at its depth.
+- 31 Dec 2026: an on-screen count badge (gold circle, top right at 880, 500) pops on each number; move it to the left (x 200) in shots where the Brain sits top right.
+- 31 Dec 2026: `components/scenes/PartySets.tsx` has the party room (window with skyline, banner, string lights, balloons, TV clock, floor lamp, snack table), Cactus, Dog (stand, run, held), FallingConfetti (animated, settles on the floor), LongHair and Tiara2027. Hide the cactus or couples per shot with the `cactus` and `couples` flags in Episode11's Party wrapper when they block a face.
+- 31 Dec 2026: rea-video only heard the party loop under the crowd and the Brain once it sat about 7 dB under the voices (norm_peak 0.34, ducking 0.3). Its signal-only sound-effect list misses most small pops; check pops in the mix script instead and make them loud enough to hear (pop gain about 0.75 plus a clap).
+- 31 Dec 2026: a 21.15 s single-canvas episode with seven characters, a dog and confetti (635 frames) took about 14 minutes to render at concurrency 1; the whole run took about 62 minutes, so both posts went live at about 17:55 PKT.
