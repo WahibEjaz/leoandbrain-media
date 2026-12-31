@@ -764,7 +764,7 @@ def low_whomp():
 # ---------------- music ----------------
 COUNT = [0.0, 2.4, 3.45, 4.45, 6.75, 8.75, 10.05, 11.15, 13.0, 15.0]
 T_HNY = 15.5
-party_loop(0.0, 15.05, mix_mus, gain=1.0)
+party_loop(0.0, 15.05, mix_mus, gain=2.6)
 g = np.ones(N)
 def ramp(a, b, v0, v1):
     i, j = int(a * SR), int(b * SR)
@@ -779,7 +779,7 @@ mix_mus += slow * 1.3
 als = np.zeros(N)
 auld_lang_syne(T_HNY - 0.45 + 0.45, als, beat=0.45, gain=1.0)
 ga = np.ones(N); i0 = int(18.66 * SR); ga[i0:i0 + int(0.06 * SR)] = np.linspace(1, 0, int(0.06 * SR)); ga[i0 + int(0.06 * SR):] = 0
-mix_mus += als * ga * 1.1
+mix_mus += als * ga * 1.7
 
 # ---------------- sfx timeline ----------------
 place(mix_sfx, 0.0, party_bed(15.5), 0.9)
@@ -789,10 +789,11 @@ place(mix_sfx, 0.02, drone(2.3), 0.4)
 for k in range(4):
     place(mix_sfx, 0.4 + k * 0.5, heartbeat(), 0.4)
 for ct in COUNT[1:]:
-    place(mix_sfx, ct - 0.01, pop(520, 940, 0.08), 0.35)         # the count badge pops
+    place(mix_sfx, ct - 0.01, pop(520, 940, 0.08), 0.75)         # the count badge pops
+    place(mix_sfx, ct - 0.01, clap(), 0.5)
 for ct in (2.4, 3.45):
     place(mix_sfx, ct - 0.06, whoosh(0.22), 0.65)               # whip pans
-    place(mix_sfx, ct + 0.2, pop(760, 1400, 0.07), 0.3)          # hearts
+    place(mix_sfx, ct + 0.2, pop(760, 1400, 0.07), 0.55)         # hearts
 for ct in (4.45, 6.75, 8.75, 10.05, 11.15, 11.95, 12.55):
     place(mix_sfx, ct - 0.05, whoosh(0.2), 0.35)                # cuts
 place(mix_sfx, 4.55, pant(2.0), 0.8)                            # the dog pants
@@ -806,7 +807,7 @@ place(mix_sfx, 9.22, boom(75, 0.4), 0.3)                       # Hug ANYTHING!
 place(mix_sfx, 10.06, whoosh(0.18), 0.6)                        # lunge
 place(mix_sfx, 10.2, sproing(), 0.8)                           # the hug
 place(mix_sfx, 10.22, tinks(6), 0.9)                           # spikes
-place(mix_sfx, 10.57, pop(500, 900, 0.09), 0.4)                # OUCH pop
+place(mix_sfx, 10.57, pop(500, 900, 0.09), 0.7)                # OUCH pop
 place(mix_sfx, 11.62, pop(600, 1100, 0.08), 0.3)               # There!
 place(mix_sfx, 12.55, brass_hit(110, 1.0), 0.7)                 # eye lock
 place(mix_sfx, 12.57, sparkle(), 0.6)
@@ -814,7 +815,7 @@ for k in range(2):
     place(mix_sfx, 12.65 + k * 0.4, heartbeat(), 0.45)
 place(mix_sfx, 13.0, low_whomp(), 0.8)                        # slow motion in
 footsteps(mix_sfx, 13.05, 14.85, rate=2.2, g=0.4)
-place(mix_sfx, 13.15, pop(600, 1100), 0.45)                     # share card
+place(mix_sfx, 13.15, pop(600, 1100), 0.85)                     # share card
 place(mix_sfx, 15.0, boom(65, 0.6), 0.55)                     # ONE
 place(mix_sfx, T_HNY, popper(), 1.0)                           # HAPPY NEW YEAR
 place(mix_sfx, T_HNY + 0.08, popper(), 0.8)
@@ -827,7 +828,7 @@ place(mix_sfx, 16.28, clap(), 0.6)                             # the handshake
 place(mix_sfx, 17.6, boom(70, 0.5), 0.5)                       # A HANDSHAKE?!
 place(mix_sfx, 18.66, record_scratch(), 0.8)                   # the music stops
 place(mix_sfx, 19.76, rewind(0.45), 0.8)                       # the clock goes back to 10
-place(mix_sfx, 19.8, pop(520, 940, 0.08), 0.4)
+place(mix_sfx, 19.8, pop(520, 940, 0.08), 0.75)
 place(mix_sfx, 20.35, whoosh(0.2), 0.35)
 place(mix_sfx, 20.45, boom(60, 0.7), 0.6)                      # AGAIN?!
 place(mix_sfx, 20.47, heartbeat(), 0.45)
@@ -850,14 +851,20 @@ voice_env = np.abs(mix_vox)
 k = int(0.15 * SR)
 voice_env = np.convolve(voice_env, np.ones(k) / k, mode="same")
 vk = np.clip(voice_env / 0.05, 0, 1)
-mus = mix_mus * (1 - 0.5 * vk)
+mus = mix_mus * (1 - 0.3 * vk)
 sfx = mix_sfx * (1 - 0.35 * vk)
 
 def norm_peak(x, p):
     m = np.max(np.abs(x)) + 1e-9
     return x / m * p
 
-out = mix_vox * 1.0 + norm_peak(mus, 0.26) + norm_peak(sfx, 0.45)
+out = mix_vox * 1.0 + norm_peak(mus, 0.34) + norm_peak(sfx, 0.5)
+for a, b in [(0, 4), (4, 13)]:
+    v_ = mix_vox[int(a * SR):int(b * SR)]; m_ = norm_peak(mus, 0.34)[int(a * SR):int(b * SR)]
+    print('voice vs music dB', a, b, round(20 * np.log10(np.sqrt(np.mean(v_ ** 2)) / np.sqrt(np.mean(m_ ** 2))), 1))
+for a, b in [(0, 4), (4, 13), (13, 15.5), (15.5, 18.7)]:
+    seg_ = norm_peak(mus, 0.27)[int(a * SR):int(b * SR)]
+    print('music rms', a, b, round(20 * np.log10(np.sqrt(np.mean(seg_ ** 2)) + 1e-9), 1))
 f = int(0.008 * SR)
 out[:f] *= np.linspace(0, 1, f); out[-f:] *= np.linspace(1, 0, f)
 out = out / (np.max(np.abs(out)) + 1e-9) * 0.89
